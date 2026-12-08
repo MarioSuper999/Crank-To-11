@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export_group("Speeds")
 @export var base_speed : float = 7.0
 @export var smooth_speed := 0.1
+@export var smooth_speed_angle := 10
 @export var jump_velocity : float = 3
 @export_group("Input Actions")
 @export var input_left : String = "input_left"
@@ -19,20 +20,24 @@ var speed : float = 0.0
 var weight_velocity : float = 0.0
 var weight_angle : float = 0.0
 var smooth_velocity : Vector2
-var direction_lerp : Vector2
+var target_direction : Vector2
 var is_in_air : bool = false
 
 func _physics_process(delta: float) -> void:
 	weight_velocity = 1 - exp(-smooth_speed * delta)
-	weight_angle = 1 - exp(-smooth_speed/20 * delta)
-	var direction := Input.get_vector(input_left, input_right, input_up, input_down)
-	if direction != Vector2.ZERO:
-		direction_lerp = direction.normalized()
-	var new_direction = lerp_angle(direction.angle(),direction_lerp.angle(),weight_angle)
+	weight_angle = 1 - exp(-smooth_speed_angle * delta)
+	var input_direction := Input.get_vector(input_left, input_right, input_up, input_down).normalized()
+
+	if input_direction != Vector2.ZERO:
+		last_direction = input_direction
+		print(last_direction)
+	target_direction = Vector2.from_angle(lerp_angle(target_direction.angle(),last_direction.angle(),weight_angle))
+	print(speed)
+	if Input.is_action_pressed("input_kick") and speed > 0:
+		speed -= 1
+		if speed < 0: speed = 0
 	if Input.is_action_just_pressed("input_kick"):
-		speed += 50
-	
+		speed += (150-speed)/4
 	speed = lerp(speed,0.0,weight_velocity)
-	print(velocity,new_direction,speed)
-	velocity = new_direction * speed
+	velocity = target_direction * speed
 	move_and_slide()
