@@ -5,3 +5,5 @@
 [node name="Node2D" type="Node2D" unique_id=260346949]
 
 [node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=401330063]
