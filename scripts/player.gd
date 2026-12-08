@@ -23,7 +23,7 @@ var smooth_velocity : Vector2
 var target_direction : Vector2
 var is_in_air : bool = false
 
-func _physics_process(delta: float) -> void:
+func movement(delta):
 	weight_velocity = 1 - exp(-smooth_speed * delta)
 	weight_angle = 1 - exp(-smooth_speed_angle * delta)
 	var input_direction := Input.get_vector(input_left, input_right, input_up, input_down).normalized()
@@ -32,11 +32,31 @@ func _physics_process(delta: float) -> void:
 		print(last_direction)
 	target_direction = Vector2.from_angle(lerp_angle(target_direction.angle(),last_direction.angle(),weight_angle))
 	print(speed)
+	print(target_direction)
 	if Input.is_action_pressed("input_kick") and speed > 0:
 		speed -= 1
 		if speed < 0: speed = 0
 	if Input.is_action_just_pressed("input_kick"):
-		speed += (150-speed)/4
-	speed = lerp(speed,0.0,weight_velocity)
+		speed += (150-speed)
+	speed = lerp(speed,10.0,weight_velocity)
 	velocity = target_direction * speed
 	move_and_slide()
+	return target_direction
+	
+func select_sprite(angle):
+	var sprite = get_node("Sprite2D")
+	sprite.region_enabled = true
+	if 0.8535535 < abs(angle.x) and angle.x > 0 and 0.3535535 > angle.y and angle.y > -0.3535535:
+		sprite.region_rect = Rect2(0, 0, 22, 22)
+	elif 0.8535535 < abs(angle.x) and angle.x < 0 and 0.3535535 > angle.y and angle.y > -0.3535535:
+		sprite.region_rect = Rect2(44, 0, 22, 22)
+	elif 0.8535535 < abs(angle.y) and angle.y < 0 and 0.3535535 > angle.x and angle.x > -0.3535535:
+		sprite.region_rect = Rect2(88, 0, 22, 22)
+	elif 0.8535535 < abs(angle.y) and angle.y > 0 and 0.3535535 > angle.x and angle.x > -0.3535535:
+		sprite.region_rect = Rect2(132, 0, 22, 22)
+
+
+func _physics_process(delta: float) -> void:
+	var angle = movement(delta)
+	select_sprite(angle) 
+	
