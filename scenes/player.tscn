@@ -1,6 +1,11 @@
-[gd_scene format=3 uid="uid://b00cqtxl4e0hr"]
+[gd_scene format=3 uid="uid://c8d6rqlwh83fs"]
 
 [ext_resource type="Script" uid="uid://dnocjf3ax0ttp" path="res://scripts/player.gd" id="1_3vyb7"]
 
-[node name="Player" type="Node2D" unique_id=537902406]
+[sub_resource type="CircleShape2D" id="CircleShape2D_yj7vy"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1213872136]
 script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=432828912]
+shape = SubResource("CircleShape2D_yj7vy")
