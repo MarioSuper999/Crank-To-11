@@ -27,7 +27,6 @@ func _physics_process(delta: float) -> void:
 	weight_velocity = 1 - exp(-smooth_speed * delta)
 	weight_angle = 1 - exp(-smooth_speed_angle * delta)
 	var input_direction := Input.get_vector(input_left, input_right, input_up, input_down).normalized()
-
 	if input_direction != Vector2.ZERO:
 		last_direction = input_direction
 		print(last_direction)
