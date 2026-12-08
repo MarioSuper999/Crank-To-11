@@ -14,6 +14,12 @@ extends CharacterBody2D
 @export var input_up : String = "input_up"
 @export var input_down : String = "input_down"
 @export var input_push : String = "input_push"
+var sprites = {
+	"right": Rect2(0, 0, 22, 22), 
+	"left": Rect2(44, 0, 22, 22), 
+	"up": Rect2(88, 0, 22, 22), 
+	"down": Rect2(132, 0, 22, 22), 
+	}
 
 var last_direction: Vector2 = Vector2.RIGHT
 var speed : float = 0.0
@@ -38,25 +44,29 @@ func movement(delta):
 		if speed < 0: speed = 0
 	if Input.is_action_just_pressed("input_kick"):
 		speed += (150-speed)
-	speed = lerp(speed,10.0,weight_velocity)
+	speed = lerp(speed,0.0,weight_velocity)
 	velocity = target_direction * speed
 	move_and_slide()
 	return target_direction
 	
-func select_sprite(angle):
+func select_sprite(dir):
 	var sprite = get_node("Sprite2D")
+	var angle = rad_to_deg(atan2(dir.y,dir.x))
+	print(angle)
 	sprite.region_enabled = true
-	if 0.8535535 < abs(angle.x) and angle.x > 0 and 0.3535535 > angle.y and angle.y > -0.3535535:
-		sprite.region_rect = Rect2(0, 0, 22, 22)
-	elif 0.8535535 < abs(angle.x) and angle.x < 0 and 0.3535535 > angle.y and angle.y > -0.3535535:
-		sprite.region_rect = Rect2(44, 0, 22, 22)
-	elif 0.8535535 < abs(angle.y) and angle.y < 0 and 0.3535535 > angle.x and angle.x > -0.3535535:
-		sprite.region_rect = Rect2(88, 0, 22, 22)
-	elif 0.8535535 < abs(angle.y) and angle.y > 0 and 0.3535535 > angle.x and angle.x > -0.3535535:
-		sprite.region_rect = Rect2(132, 0, 22, 22)
+	match [angle]:
+		[var x] when x < 45 and  x >= -45:
+			sprite.region_rect = sprites["right"]
+		[var x] when x < -135 or x >= 135 :
+			sprite.region_rect = sprites["left"]
+		[var x] when x < -45 and  x >= -135 :
+			sprite.region_rect = sprites["up"]
+		[var x] when x < 135 and  x >= 45 :
+			sprite.region_rect = sprites["down"]
+		
 
 
 func _physics_process(delta: float) -> void:
-	var angle = movement(delta)
-	select_sprite(angle) 
+	var dir = movement(delta)
+	select_sprite(dir) 
 	
