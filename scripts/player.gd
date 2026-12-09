@@ -29,6 +29,11 @@ var smooth_velocity : Vector2
 var target_direction : Vector2
 var is_in_air : bool = false
 
+func _ready() -> void:
+	#var sprite = get_node("Sprite2D")
+	#sprite.region_enabled = true
+	pass
+
 func movement(delta):
 	weight_velocity = 1 - exp(-smooth_speed * delta)
 	weight_angle = 1 - exp(-smooth_speed_angle * delta)
@@ -52,8 +57,6 @@ func movement(delta):
 func select_sprite(dir):
 	var sprite = get_node("Sprite2D")
 	var angle = rad_to_deg(atan2(dir.y,dir.x))
-	print(angle)
-	sprite.region_enabled = true
 	match [angle]:
 		[var x] when x < 45 and  x >= -45:
 			sprite.region_rect = sprites["right"]
