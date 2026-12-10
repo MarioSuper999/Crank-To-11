@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://cojpn6gbqj1k"]
 
 [ext_resource type="PackedScene" uid="uid://c8d6rqlwh83fs" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://fg0wwpkj1u40" path="res://scripts/music_script.gd" id="2_0wfyh"]
 
 [node name="Node2D" type="Node2D" unique_id=260346949]
 
 [node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=401330063]
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458971215]
+autoplay = true
+script = ExtResource("2_0wfyh")
