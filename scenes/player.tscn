@@ -19,3 +19,4 @@ region_enabled = true
 region_rect = Rect2(0, 0, 22, 22)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=728205673]
+zoom = Vector2(10, 10)
