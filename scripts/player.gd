@@ -37,8 +37,8 @@ func movement(delta):
 		speed -= 1
 		if speed < 0: speed = 0
 	if Input.is_action_just_pressed("input_kick"):
-		speed += (150-speed)
-	speed = lerp(speed,10.0,weight_velocity)
+		speed += (150-speed)/2
+	speed = lerp(speed,0.0,weight_velocity)
 	velocity = target_direction * speed
 	move_and_slide()
 	return target_direction
