@@ -102,7 +102,6 @@ func _physics_process(delta: float) -> void:
 			last_direction = Vector2.LEFT
 			target_direction = Vector2.LEFT
 			print("not on qp anymore")
-			
 	move_and_slide()
 
 func qp_right(): #funktion für rechte quarterpipe
