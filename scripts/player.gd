@@ -15,12 +15,6 @@ extends CharacterBody2D
 @export var input_up : String = "input_up"
 @export var input_down : String = "input_down"
 @export var input_push : String = "input_push"
-var sprites = {
-	"right": Rect2(0, 0, 22, 22), 
-	"left": Rect2(44, 0, 22, 22), 
-	"up": Rect2(88, 0, 22, 22), 
-	"down": Rect2(132, 0, 22, 22), 
-	}
 
 var last_direction: Vector2 = Vector2.RIGHT
 var speed : float = 0.0
@@ -29,9 +23,10 @@ var weight_angle : float = 0.0
 var smooth_velocity : Vector2
 var target_direction : Vector2
 var is_in_air : bool = false
+var in_kickflip := false
 var input_direction : Vector2 = Vector2.RIGHT
 
-#wuarterpipe variables
+#quarterpipe variables
 var onramp_speed : float = 0.0
 var onramp_angle : float = 0.0
 
@@ -44,44 +39,71 @@ var qp_down_signal : bool = false
 var fly : bool = false
 
 func movement(delta):
-	weight_velocity = 1 - exp(-smooth_speed * delta)
-	weight_angle = 1 - exp(-smooth_speed_angle * delta)
-	input_direction = Input.get_vector(input_left, input_right, input_up, input_down).normalized()
-	if input_direction != Vector2.ZERO:
-		last_direction = input_direction
-		#print(last_direction)
-	target_direction = Vector2.from_angle(lerp_angle(target_direction.angle(),last_direction.angle(),weight_angle))
-	#print(speed)
-	#print(target_direction)
-	if Input.is_action_pressed("input_kick") and speed > 0:
-		speed -= 1
-		if speed < 0: speed = 0
-	if Input.is_action_just_pressed("input_kick"):
-		speed += (max_speed - speed)/2
-	speed = lerp(speed,0.0,weight_velocity)
-	velocity = target_direction * speed
-	return target_direction
-	
+	if not in_kickflip:
+		weight_velocity = 1 - exp(-smooth_speed * delta)
+		weight_angle = 1 - exp(-smooth_speed_angle * delta)
+		input_direction = Input.get_vector(input_left, input_right, input_up, input_down).normalized()
+		if input_direction != Vector2.ZERO:
+			last_direction = input_direction
+			#print(last_direction)
+		target_direction = Vector2.from_angle(lerp_angle(target_direction.angle(),last_direction.angle(),weight_angle))
+		#print(speed)
+		#print(target_direction)
+		if Input.is_action_pressed("input_kick") and speed > 0:
+			speed -= 1
+			if speed < 0: speed = 0
+		if Input.is_action_just_pressed("input_kick"):
+			speed += (max_speed - speed)/2
+		speed = lerp(speed,0.0,weight_velocity)
+		velocity = target_direction * speed
+
+func kickflip(angle):
+	var sprite = get_node("AnimatedSprite2D")
+	if Input.is_action_pressed("kickflip") and speed > 0 and not in_kickflip:
+		in_kickflip = true 
+		match [angle]:
+			[var x] when x < 45 and  x >= -45:
+				sprite.offset = Vector2(0,-10)
+				sprite.play("kickflip_right")
+			[var x] when x < -135 or x >= 135 :
+				sprite.offset = Vector2(0,-10)
+				sprite.play("kickflip_left")
+			[var x] when x < -45 and  x >= -135 :
+				sprite.offset = Vector2(0,-10)
+				sprite.play("kickflip_up")
+			[var x] when x < 135 and  x >= 45 :
+				sprite.offset = Vector2(0,-10)
+				sprite.play("kickflip_down")
+
+func no_kickflip():
+	var sprite = get_node("AnimatedSprite2D")
+	in_kickflip = false
+	sprite.offset = Vector2(0,0)
+
 func select_sprite(dir):
-	var sprite = get_node("Sprite2D")
-	var angle = rad_to_deg(atan2(dir.y,dir.x))
-	match [angle]:
-		[var x] when x < 45 and  x >= -45:
-			sprite.region_rect = sprites["right"]
-		[var x] when x < -135 or x >= 135 :
-			sprite.region_rect = sprites["left"]
-		[var x] when x < -45 and  x >= -135 :
-			sprite.region_rect = sprites["up"]
-		[var x] when x < 135 and  x >= 45 :
-			sprite.region_rect = sprites["down"]
+	if not in_kickflip:
+		var sprite = get_node("AnimatedSprite2D")
+		var angle = rad_to_deg(atan2(dir.y,dir.x))
+		match [angle]:
+			[var x] when x < 45 and  x >= -45:
+				sprite.play("idle_right")
+			[var x] when x < -135 or x >= 135 :
+				sprite.play("idle_left")
+			[var x] when x < -45 and  x >= -135 :
+				sprite.play("idle_up")
+			[var x] when x < 135 and  x >= 45 :
+				sprite.play("idle_down")
+		return angle
+	return 1
 
 func _ready() -> void:
+	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 
 func _physics_process(delta: float) -> void:
 	var dir = movement(delta)
-	select_sprite(dir) 
-	#print(global_position)
+	var angle = select_sprite(dir) 
+	kickflip(angle)
 	
 	if not onramp and qp_right_signal:
 		onramp = true
@@ -104,5 +126,5 @@ func _physics_process(delta: float) -> void:
 			print("not on qp anymore")
 	move_and_slide()
 
-func qp_right(): #funktion für rechte quarterpipe
+func qp_right(): #funktion fuer rechte quarterpipe
 	qp_right_signal = true
