@@ -30,9 +30,11 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 folder_colors={
 "res://addons/": "yellow",
-"res://scenes/": "orange",
-"res://scripts/": "red",
-"res://sprites/": "pink"
+"res://music/": "orange",
+"res://prefabs/": "red",
+"res://scenes/": "pink",
+"res://scripts/": "purple",
+"res://sprites/": "blue"
 }
 
 [input]
