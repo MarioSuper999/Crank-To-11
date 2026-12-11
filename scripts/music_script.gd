@@ -1,9 +1,9 @@
 extends AudioStreamPlayer
 
 var progression = {
-	"1": preload("res://placeholders/music/progression1.mp3"),
-	"2": preload("res://placeholders/music/progression2.mp3"),
-	"3": preload("res://placeholders/music/progression3.mp3"),
+	"1": preload("res://music/chillprog1.mp3"),
+	"2": preload("res://music/chillprog2.mp3"),
+	"3": preload("res://music/chillprog3.mp3"),
  	}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

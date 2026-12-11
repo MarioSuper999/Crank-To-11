@@ -35,10 +35,10 @@ func movement(delta):
 	var input_direction := Input.get_vector(input_left, input_right, input_up, input_down).normalized()
 	if input_direction != Vector2.ZERO:
 		last_direction = input_direction
-		print(last_direction)
+		#print(last_direction)
 	target_direction = Vector2.from_angle(lerp_angle(target_direction.angle(),last_direction.angle(),weight_angle))
-	print(speed)
-	print(target_direction)
+	#print(speed)
+	#print(target_direction)
 	if Input.is_action_pressed("input_kick") and speed > 0:
 		speed -= 1
 		if speed < 0: speed = 0
