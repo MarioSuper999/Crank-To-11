@@ -3,9 +3,9 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @export var can_move : bool = true
-@export var qp_radius : float = 16
+@export var qp_radius : float = 16.0
 @export_group("Speeds")
-@export var max_speed : int = 150
+@export var max_speed : float = 150.0
 @export var smooth_speed := 0.1
 @export var smooth_speed_angle := 10
 @export var jump_velocity : float = 3
@@ -23,7 +23,7 @@ var weight_angle : float = 0.0
 var smooth_velocity : Vector2
 var target_direction : Vector2
 var is_in_air : bool = false
-var in_kickflip := false
+var in_trick := false
 var input_direction : Vector2 = Vector2.RIGHT
 
 #quarterpipe variables
@@ -39,7 +39,7 @@ var qp_down_signal : bool = false
 var fly : bool = false
 
 func movement(delta):
-	if not in_kickflip:
+	if not in_trick:
 		weight_velocity = 1 - exp(-smooth_speed * delta)
 		weight_angle = 1 - exp(-smooth_speed_angle * delta)
 		input_direction = Input.get_vector(input_left, input_right, input_up, input_down).normalized()
@@ -60,8 +60,8 @@ func movement(delta):
 
 func kickflip(angle):
 	var sprite = get_node("AnimatedSprite2D")
-	if Input.is_action_pressed("kickflip") and speed > 0 and not in_kickflip:
-		in_kickflip = true 
+	if Input.is_action_pressed("kickflip") and speed > 0 and not in_trick:
+		in_trick = true 
 		match [angle]:
 			[var x] when x < 45 and  x >= -45:
 				sprite.offset = Vector2(0,-10)
@@ -78,11 +78,11 @@ func kickflip(angle):
 
 func no_kickflip():
 	var sprite = get_node("AnimatedSprite2D")
-	in_kickflip = false
+	in_trick = false
 	sprite.offset = Vector2(0,0)
 
 func select_sprite(dir):
-	if not in_kickflip:
+	if not in_trick:
 		var sprite = get_node("AnimatedSprite2D")
 		var angle = rad_to_deg(atan2(dir.y,dir.x))
 		match [angle]:
@@ -105,6 +105,9 @@ func _physics_process(delta: float) -> void:
 	var dir = movement(delta)
 	var angle = select_sprite(dir) 
 	kickflip(angle)
+	quarterpipe_right(delta)
+
+func quarterpipe_right(delta):
 	if not onramp and qp_right_signal:
 		onramp = true
 		qp_right_signal = false
@@ -112,7 +115,7 @@ func _physics_process(delta: float) -> void:
 		onramp_speed = velocity.x
 	if onramp:
 		#print(onramp_speed,)
-		onramp_speed -= get_gravity().y/4 * sin(onramp_angle) * delta
+		onramp_speed -= abs(get_gravity().y/4 * sin(onramp_angle) * delta)
 		var angular_speed = onramp_speed / qp_radius
 		onramp_angle += angular_speed * delta
 		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
