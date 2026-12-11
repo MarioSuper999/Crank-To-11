@@ -20,9 +20,9 @@ func place_pipes():
 func send_signal_player_entered_pipe(type):
 	if type == $"../Player":
 		print("enter pipe")
-		emit_signal("player_entered_pipe_right")
+		player_entered_pipe_right.emit()
 		
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

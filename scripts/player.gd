@@ -3,8 +3,9 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @export var can_move : bool = true
+@export var qp_radius : float = 16
 @export_group("Speeds")
-@export var base_speed : float = 7.0
+@export var max_speed : int = 150
 @export var smooth_speed := 0.1
 @export var smooth_speed_angle := 10
 @export var jump_velocity : float = 3
@@ -28,11 +29,24 @@ var weight_angle : float = 0.0
 var smooth_velocity : Vector2
 var target_direction : Vector2
 var is_in_air : bool = false
+var input_direction : Vector2 = Vector2.RIGHT
+
+#wuarterpipe variables
+var onramp_speed : float = 0.0
+var onramp_angle : float = 0.0
+
+#quarterpipe signal bools
+var onramp : bool = false
+var qp_right_signal : bool = false
+var qp_left_signal : bool = false
+var qp_up_signal : bool = false
+var qp_down_signal : bool = false
+var fly : bool = false
 
 func movement(delta):
 	weight_velocity = 1 - exp(-smooth_speed * delta)
 	weight_angle = 1 - exp(-smooth_speed_angle * delta)
-	var input_direction := Input.get_vector(input_left, input_right, input_up, input_down).normalized()
+	input_direction = Input.get_vector(input_left, input_right, input_up, input_down).normalized()
 	if input_direction != Vector2.ZERO:
 		last_direction = input_direction
 		#print(last_direction)
@@ -43,10 +57,9 @@ func movement(delta):
 		speed -= 1
 		if speed < 0: speed = 0
 	if Input.is_action_just_pressed("input_kick"):
-		speed += (150-speed)
+		speed += (max_speed - speed)/2
 	speed = lerp(speed,0.0,weight_velocity)
 	velocity = target_direction * speed
-	move_and_slide()
 	return target_direction
 	
 func select_sprite(dir):
@@ -61,12 +74,36 @@ func select_sprite(dir):
 			sprite.region_rect = sprites["up"]
 		[var x] when x < 135 and  x >= 45 :
 			sprite.region_rect = sprites["down"]
-		
 
+func _ready() -> void:
+	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 
 func _physics_process(delta: float) -> void:
 	var dir = movement(delta)
 	select_sprite(dir) 
+	#print(global_position)
 	
+	if not onramp and qp_right_signal:
+		onramp = true
+		qp_right_signal = false
+		onramp_angle = 0.0
+		onramp_speed = velocity.x
+	if onramp:
+		#print(onramp_speed,)
+		onramp_speed -= get_gravity().y/4 * sin(onramp_angle) * delta
+		var angular_speed = onramp_speed / qp_radius
+		onramp_angle += angular_speed * delta
+		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
+		if onramp_angle >= PI / 2.0:
+			velocity = Vector2(0.0, -onramp_speed)
+		elif onramp_angle <= 0.0 and onramp_speed < 0.0:
+			onramp = false
+			velocity = Vector2(onramp_speed, 0.0)
+			last_direction = Vector2.LEFT
+			target_direction = Vector2.LEFT
+			print("not on qp anymore")
+			
+	move_and_slide()
 
-	
+func qp_right(): #funktion für rechte quarterpipe
+	qp_right_signal = true

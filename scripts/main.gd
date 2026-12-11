@@ -3,4 +3,5 @@ extends Node2D
 @onready var npc: CharacterBody2D = $NPC
 
 func _process(_delta: float) -> void:
-	npc.getplayerposition(player.global_position)
+	if is_instance_valid(npc) and npc.is_inside_tree():
+		npc.getplayerposition(player.global_position)

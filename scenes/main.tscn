@@ -1,21 +1,12 @@
 [gd_scene format=3 uid="uid://cojpn6gbqj1k"]
 
-[ext_resource type="Script" uid="uid://b38eh6jbfuw0p" path="res://scenes/main.gd" id="1_jyhfs"]
+[ext_resource type="Script" uid="uid://b38eh6jbfuw0p" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://c8d6rqlwh83fs" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://fg0wwpkj1u40" path="res://scripts/music_script.gd" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://ndsxlx0pdarr" path="res://scenes/npc.tscn" id="3_tbgi4"]
 [ext_resource type="Script" uid="uid://kpyvwoa88wu1" path="res://scripts/quarterpipes_right.gd" id="3_sugp2"]
 
 [node name="Node2D" type="Node2D" unique_id=260346949]
 script = ExtResource("1_jyhfs")
-
-[node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
-scale = Vector2(0.5, 0.5)
-base_speed = 5.0
-
-[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
-
-[node name="NPC" parent="." unique_id=1418354435 instance=ExtResource("3_tbgi4")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458971215]
 autoplay = true
@@ -23,3 +14,8 @@ script = ExtResource("2_0wfyh")
 
 [node name="quarterpipes_right" type="Node2D" parent="." unique_id=1254002182]
 script = ExtResource("3_sugp2")
+
+[node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
+scale = Vector2(0.5, 0.5)
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]

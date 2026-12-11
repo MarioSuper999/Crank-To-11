@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ndsxlx0pdarr"]
 
-[ext_resource type="Script" uid="uid://bmj02pojd6aoa" path="res://npc.gd" id="1_abqhh"]
+[ext_resource type="Script" uid="uid://bmj02pojd6aoa" path="res://scripts/npc.gd" id="1_abqhh"]
 [ext_resource type="Texture2D" uid="uid://be367iciyces4" path="res://sprites/Charactersheet.png" id="2_rv78h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7n8xq"]
