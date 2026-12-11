@@ -137,7 +137,9 @@ func quarterpipe_left(delta):
 				velocity = Vector2(-onramp_speed, 0.0)
 				last_direction = Vector2.RIGHT
 				target_direction = Vector2.RIGHT
-				print(onramp)
+				collison_node.disabled = false
+
+
 func quarterpipe_right(delta):
 	if onramp == 0 and qp_right_signal:
 		onramp = 1
