@@ -118,6 +118,8 @@ func quarterpipe_left(delta):
 		onramp_angle = 0.0
 		onramp_speed = -velocity.x
 	if onramp == -1:
+		var collison_node = get_node("CollisionShape2D")
+		collison_node.disabled = true
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
@@ -143,6 +145,8 @@ func quarterpipe_right(delta):
 		onramp_angle = 0.0
 		onramp_speed = velocity.x
 	if onramp == 1:
+		var collison_node = get_node("CollisionShape2D")
+		collison_node.disabled = true
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
@@ -160,6 +164,7 @@ func quarterpipe_right(delta):
 			velocity = Vector2(onramp_speed, 0.0)
 			last_direction = Vector2.LEFT
 			target_direction = Vector2.LEFT
+			collison_node.disabled = false
 
 func qp_right(): #funktion fuer rechte quarterpipe
 	qp_right_signal = true
