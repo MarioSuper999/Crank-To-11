@@ -111,6 +111,8 @@ func _physics_process(delta: float) -> void:
 		onramp_angle = 0.0
 		onramp_speed = velocity.x
 	if onramp:
+		var collison_node = get_node("CollisionShape2D")
+		collison_node.disabled = true
 		#print(onramp_speed,)
 		onramp_speed -= abs(get_gravity().y/4 * sin(onramp_angle) * delta)
 		var angular_speed = onramp_speed / qp_radius
@@ -124,6 +126,7 @@ func _physics_process(delta: float) -> void:
 			last_direction = Vector2.LEFT
 			target_direction = Vector2.LEFT
 			print("not on qp anymore")
+		collison_node.disabled = false
 	move_and_slide()
 
 func qp_right(): #funktion fuer rechte quarterpipe

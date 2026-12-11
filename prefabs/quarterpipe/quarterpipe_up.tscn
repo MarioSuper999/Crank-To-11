@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a82t3"]
 size = Vector2(12, 10)
 
-[node name="QuarterpieRight" type="Node2D" unique_id=109132492]
+[node name="QuarterpipeUp" type="Node2D" unique_id=109132492]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=337111099]
 texture = ExtResource("1_sclkc")
