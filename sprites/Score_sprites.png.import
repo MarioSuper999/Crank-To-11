@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3r32hef3bw8g"
-path="res://.godot/imported/Score_LettersAndMultipliers.png-3aac60ff312a2cc9807d918ecf7f2a5c.ctex"
+path="res://.godot/imported/Score_sprites.png-9ffb21c24069e389c4ac29f0dd033001.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Score_LettersAndMultipliers.png"
-dest_files=["res://.godot/imported/Score_LettersAndMultipliers.png-3aac60ff312a2cc9807d918ecf7f2a5c.ctex"]
+source_file="res://sprites/Score_sprites.png"
+dest_files=["res://.godot/imported/Score_sprites.png-9ffb21c24069e389c4ac29f0dd033001.ctex"]
 
 [params]
 
