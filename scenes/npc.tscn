@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ndsxlx0pdarr"]
+
+[ext_resource type="Script" uid="uid://bmj02pojd6aoa" path="res://npc.gd" id="1_abqhh"]
+[ext_resource type="Texture2D" uid="uid://be367iciyces4" path="res://sprites/Charactersheet.png" id="2_rv78h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7n8xq"]
+
+[node name="NPC" type="CharacterBody2D" unique_id=1418354435]
+script = ExtResource("1_abqhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1218190300]
+shape = SubResource("CircleShape2D_7n8xq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=786193048]
+visible = false
+texture = ExtResource("2_rv78h")
+centered = false
+offset = Vector2(-9, -11)
+region_enabled = true
+region_rect = Rect2(0, 0, 22, 22)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1271999282]
