@@ -56,6 +56,7 @@ func movement(delta):
 			speed += (max_speed - speed)/2
 		speed = lerp(speed,0.0,weight_velocity)
 		velocity = target_direction * speed
+	return target_direction
 
 func kickflip(angle):
 	var sprite = get_node("AnimatedSprite2D")
@@ -104,7 +105,6 @@ func _physics_process(delta: float) -> void:
 	var dir = movement(delta)
 	var angle = select_sprite(dir) 
 	kickflip(angle)
-	
 	if not onramp and qp_right_signal:
 		onramp = true
 		qp_right_signal = false
