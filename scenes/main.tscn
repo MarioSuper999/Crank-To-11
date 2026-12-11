@@ -19,6 +19,7 @@ base_speed = 5.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458971215]
 autoplay = true
+bus = &"music"
 script = ExtResource("2_0wfyh")
 
 [node name="quarterpipes_right" type="Node2D" parent="." unique_id=1254002182]
