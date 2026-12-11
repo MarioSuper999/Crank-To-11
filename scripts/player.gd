@@ -112,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		onramp_speed = velocity.x
 	if onramp:
 		#print(onramp_speed,)
-		onramp_speed -= get_gravity().y/4 * sin(onramp_angle) * delta
+		onramp_speed -= abs(get_gravity().y/4 * sin(onramp_angle) * delta)
 		var angular_speed = onramp_speed / qp_radius
 		onramp_angle += angular_speed * delta
 		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed

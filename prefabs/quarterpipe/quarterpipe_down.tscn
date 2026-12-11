@@ -2,19 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="1_n25yo"]
 
-[node name="QuarterpieRight" type="Node2D" unique_id=109132492]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_haowo"]
+size = Vector2(14, 6)
+
+[node name="QuarterpipeDown" type="Node2D" unique_id=109132492]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=337111099]
 texture = ExtResource("1_n25yo")
 region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+region_rect = Rect2(32, 32, 16, 32)
 
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1622480931]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/Area2D" unique_id=65294888]
-polygon = PackedVector2Array(-11, 11, -11, 16, -5, 15, -2, 13, -1, 10, -1, -4, -2, -1, -4, 1, -11, 2)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=360328825]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_haowo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1048180156]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1556483265]
-polygon = PackedVector2Array(0, -4, 8, -4, 8, 10, 8, 16, -10, 16, -4, 15, -1, 13, 0, 10)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=313270755]
+polygon = PackedVector2Array(-7, 16, 7, 16, 7, 5, 8, 5, 8, 4, -8, 4, -8, 5, -7, 5)
