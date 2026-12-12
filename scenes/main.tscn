@@ -149,9 +149,6 @@ pattern_3 = SubResource("TileMapPattern_tipki")
 pattern_4 = SubResource("TileMapPattern_eb6dy")
 pattern_5 = SubResource("TileMapPattern_trceg")
 pattern_6 = SubResource("TileMapPattern_a8y0u")
-[ext_resource type="Script" uid="uid://bga4kr7lv8edx" path="res://scenes/style_handler.gd" id="6_tefeu"]
-[ext_resource type="Texture2D" uid="uid://d3r32hef3bw8g" path="res://sprites/Score_sprites.png" id="7_o6xl0"]
-[ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scenes/big_score.gd" id="8_tipki"]
 
 [node name="Node2D" type="Node2D" unique_id=260346949]
 script = ExtResource("1_jyhfs")
@@ -170,24 +167,11 @@ script = ExtResource("4_tbgi4")
 [node name="quarterpipes_up" type="Node2D" parent="." unique_id=1933069857]
 script = ExtResource("5_tefeu")
 
-[node name="quarterpipes_down" type="Node2D" parent="." unique_id=488166980]
-script = ExtResource("6_o6xl0")
-
 [node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
 scale = Vector2(0.5, 0.5)
 
-[node name="Style_handler" type="Node2D" parent="Player" unique_id=1089613232]
-position = Vector2(-10, 4)
-script = ExtResource("6_tefeu")
-
-[node name="big_score" type="Sprite2D" parent="Player/Style_handler" unique_id=1579775906]
-position = Vector2(-164, 80)
-scale = Vector2(0.15, 0.15)
-script = ExtResource("8_tipki")
-spritesheet = ExtResource("7_o6xl0")
-
-[node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
-visible = false
+[node name="quarterpipes_down" type="Node2D" parent="." unique_id=488166980]
+script = ExtResource("6_o6xl0")
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
 
