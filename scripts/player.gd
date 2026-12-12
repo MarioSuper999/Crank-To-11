@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var camera: Camera2D = $Camera2D
 
 @export var can_move : bool = true
 @export var qp_radius : float = 10
@@ -9,7 +10,7 @@ extends CharacterBody2D
 @export var on_rails : bool = false #Timo, addiere eif set to true, wenn auf rails
 
 @export_group("Speeds")
-@export var max_speed : float = 125.0
+@export var max_speed : float = 150
 @export var smooth_speed := 0.1
 @export var smooth_speed_angle := 20
 @export var jump_velocity : float = 3
@@ -30,6 +31,7 @@ var weight_velocity : float = 0.0
 var weight_angle : float = 0.0
 var smooth_velocity : Vector2
 var target_direction : Vector2
+var last_in_air : bool = false
 var is_in_air : bool = false
 var in_trick := false
 var input_direction : Vector2 = Vector2.RIGHT
@@ -124,7 +126,7 @@ func select_sprite(dir):
 
 func _ready() -> void:
 	StyleHandler = $Style_handler
-	
+
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 	$"../quarterpipes_left".player_entered_pipe_left.connect(qp_left)
@@ -142,6 +144,10 @@ func _physics_process(delta: float) -> void:
 	quarterpipe_down(delta)
 	move_and_slide()
 
+func _process(_delta: float) -> void:
+	if last_in_air == true and last_in_air != in_air:
+		camera.screenshake(0.4)
+	last_in_air = in_air
 
 #===========QUARTERPIPES===============
 
@@ -157,14 +163,15 @@ func quarterpipe_left(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 1.0: #if just in air
-				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(-cos(onramp_angle), -sin(onramp_angle)) * onramp_speed
@@ -187,14 +194,15 @@ func quarterpipe_right(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 1.0: #if just in air
-				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
@@ -217,6 +225,7 @@ func quarterpipe_up(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -225,6 +234,7 @@ func quarterpipe_up(delta):
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0,-onramp_speed)
@@ -247,6 +257,7 @@ func quarterpipe_down(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -255,6 +266,7 @@ func quarterpipe_down(delta):
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0, onramp_speed * (cos(onramp_angle)-sin(onramp_angle)))
