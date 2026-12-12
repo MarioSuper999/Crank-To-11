@@ -2,8 +2,24 @@ extends Sprite2D
 
 @export var spritesheet: Texture2D
 @export var curpos : Vector2
+@export var spin_speed : float = 0.1
+
+var cur_score = 0
+
 
 func update_score(score):
+	while cur_score != score:
+		if cur_score < score:
+			cur_score += 1
+		else:
+			cur_score -= 1
+
+		draw_score(cur_score)
+
+		await get_tree().create_timer(spin_speed).timeout
+
+
+func draw_score(score):
 	var score_str = str(score)
 
 	#Image create(width: int, height: int, use_mipmaps: bool, format: Format) --> uf docs so
@@ -27,7 +43,8 @@ func update_score(score):
 	texture = ImageTexture.create_from_image(new_image)
 	centered = true
 	position = curpos + Vector2((len(score_str) - 1) * 256 * scale.x / 2.0, 0)
-	
+
 
 func _ready() -> void:
 	curpos = position
+	draw_score(cur_score)

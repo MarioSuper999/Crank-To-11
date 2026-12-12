@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://d3r32hef3bw8g" path="res://sprites/Score_sprites.png" id="8_d3r32"]
 [ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
+[ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scenes/little_score.gd" id="12_eb6dy"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_85g3d"]
 tile_data = PackedInt32Array(0, 196608, 1, 65536, 196608, 2, 131072, 196608, 2, 196608, 196608, 2, 1, 262144, 1, 65537, 262144, 2, 131073, 262144, 3, 196609, 262144, 3, 2, 327680, 1, 65538, 327680, 3, 131074, 327680, 3, 196610, 327680, 2)
@@ -193,6 +194,11 @@ position = Vector2(-164, 80)
 scale = Vector2(0.15, 0.15)
 script = ExtResource("9_vaex4")
 spritesheet = ExtResource("8_d3r32")
+spin_speed = 0.01
 
 [node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
-visible = false
+position = Vector2(-158, 48)
+scale = Vector2(0.07, 0.07)
+script = ExtResource("12_eb6dy")
+spritesheet = ExtResource("8_d3r32")
+spin_speed = 0.01

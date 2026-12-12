@@ -48,39 +48,32 @@ func UpdateMoves(in_air, on_rails):
 
 
 func UpdateCombos():
-	if(super_combos in last_moves):
+	if(last_moves in super_combos):
 		multiplier = 3
-	if(normal_combos in last_moves):
+	if(last_moves in normal_combos):
 		multiplier = 2
-	if(normal_combos not in last_moves && super_combos not in last_moves):
+	if(last_moves not in normal_combos && last_moves not in super_combos):
 		multiplier = 1
 		
 	for move in last_moves:
 		if(move == "rail"):
-			cur_amount+=30
-		if(move == "ramp"):
-			cur_amount+=20
-		else:
 			cur_amount+=10
+		if(move == "ramp"):
+			cur_amount+=7
+		else:
+			cur_amount+=5
 	
 	Player_Score+=cur_amount
 	#writes down the multiplier x cur_amount on screen above the score for 1 sec (pop up and down)
-	
+	little_score.update_score(multiplier, cur_amount)
 	#updates score on screen. go-up effekt wir in big_score handelt
 	big_score.update_score(Player_Score)
 	cur_amount = 0
 
 
 
-
-#====DIE BRUCH ICH ND. SIND ABER IMMERNO DA, FALLS ÖPER SIE BRUCHT===
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Player_Score = 0
 	big_score = $big_score
 	big_score.update_score(Player_Score)
 	little_score = $little_score
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
