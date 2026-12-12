@@ -224,6 +224,7 @@ func quarterpipe_up(delta):
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 0.0:
+				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
@@ -255,6 +256,7 @@ func quarterpipe_down(delta):
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 0.0:
+				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
