@@ -124,7 +124,7 @@ func select_sprite(dir):
 
 func _ready() -> void:
 	StyleHandler = $Style_handler
-	
+
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 	$"../quarterpipes_left".player_entered_pipe_left.connect(qp_left)
@@ -157,14 +157,15 @@ func quarterpipe_left(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 1.0: #if just in air
-				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(-cos(onramp_angle), -sin(onramp_angle)) * onramp_speed
@@ -187,14 +188,15 @@ func quarterpipe_right(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
 			if onramp_speed < 0 and air_height <= 1.0: #if just in air
-				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
@@ -217,6 +219,7 @@ func quarterpipe_up(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -224,6 +227,7 @@ func quarterpipe_up(delta):
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0,-onramp_speed)
@@ -246,6 +250,7 @@ func quarterpipe_down(delta):
 		collison_node.disabled = true
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
+			in_air = true
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -253,6 +258,7 @@ func quarterpipe_down(delta):
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
+			in_air = false
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0, onramp_speed * (cos(onramp_angle)-sin(onramp_angle)))
