@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://coufu5h3clfys"]
+
+[ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="1_iok6h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pct73"]
+size = Vector2(64, 64)
+
+[node name="HouseCollision" type="Node2D" unique_id=2144934333]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1469665247]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1894331492]
+shape = SubResource("RectangleShape2D_pct73")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=209019799]
+texture = ExtResource("1_iok6h")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
