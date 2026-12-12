@@ -29,6 +29,7 @@ var input_direction : Vector2 = Vector2.RIGHT
 #quarterpipe variables
 var onramp_speed : float = 0.0
 var onramp_angle : float = 0.0
+var th_lipy : Vector2
 
 #quarterpipe signal bools
 var onramp : int = 0
@@ -55,7 +56,10 @@ func movement(delta):
 		if Input.is_action_just_pressed("input_kick"):
 			speed += (max_speed - speed)/2
 		speed = lerp(speed,0.0,weight_velocity)
+		speed -= 0.01
+		if speed < 1: speed = 0
 		velocity = target_direction * speed
+		
 	return target_direction
 
 func kickflip(angle):
@@ -117,17 +121,18 @@ func quarterpipe_left(delta):
 		qp_left_signal = false
 		onramp_angle = 0.0
 		onramp_speed = -velocity.x
+		th_lipy = Vector2(global_position.x - qp_radius, global_position.y - qp_radius)
 	if onramp == -1:
 		var collison_node = get_node("CollisionShape2D")
 		collison_node.disabled = true
+		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
-			onramp_speed -= get_gravity().y/4 * sin(onramp_angle) * delta
-			air_height += onramp_speed * delta
-			if air_height <= -8.0:
+			air_height = th_lipy.y - global_position.y
+			if onramp_speed < 0 and air_height <= 1.0:
+				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
-				onramp_angle += (onramp_speed / qp_radius) * delta
 		else:
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
@@ -146,17 +151,18 @@ func quarterpipe_right(delta):
 		qp_right_signal = false
 		onramp_angle = 0.0
 		onramp_speed = velocity.x
+		th_lipy = Vector2(global_position.x + qp_radius, global_position.y - qp_radius)
 	if onramp == 1:
 		var collison_node = get_node("CollisionShape2D")
 		collison_node.disabled = true
+		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
-			onramp_speed -= get_gravity().y/4 * sin(onramp_angle) * delta
-			air_height += onramp_speed * delta
-			if air_height <= -8.0:
+			air_height = th_lipy.y - global_position.y
+			if onramp_speed < 0 and air_height <= 1.0:
+				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
-				onramp_angle += (onramp_speed / qp_radius) * delta
 		else:
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
