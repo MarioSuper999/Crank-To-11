@@ -3,7 +3,8 @@ var quarterpipes = preload("res://prefabs/quarterpipe/quarterpipe_right.tscn")
 signal player_entered_pipe_right
 
 var positions_on_map = {
-	"0": Vector2(5,5)
+	"0": Vector2(5,5),
+	"1": Vector2(5,25)
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
