@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://d2gjt35052p40" path="res://scripts/quarterpipes_down.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://bga4kr7lv8edx" path="res://scripts/style_handler.gd" id="7_bga4k"]
 [ext_resource type="Texture2D" uid="uid://d3r32hef3bw8g" path="res://sprites/Score_sprites.png" id="8_d3r32"]
-[ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scenes/big_score.gd" id="9_vaex4"]
+[ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_85g3d"]
@@ -196,5 +196,3 @@ spritesheet = ExtResource("8_d3r32")
 
 [node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
 visible = false
-
-[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
