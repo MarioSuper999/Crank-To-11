@@ -4,17 +4,25 @@ extends CharacterBody2D
 
 @export var can_move : bool = true
 @export var qp_radius : float = 10
+
+@export var in_air : bool = false #for when in air. sent when kickflip done
+@export var on_rails : bool = false #Timo, addiere eif set to true, wenn auf rails
+
 @export_group("Speeds")
 @export var max_speed : float = 125.0
 @export var smooth_speed := 0.1
 @export var smooth_speed_angle := 10
 @export var jump_velocity : float = 3
+
 @export_group("Input Actions")
+#basic. wasd
 @export var input_left : String = "input_left"
 @export var input_right : String = "input_right"
 @export var input_up : String = "input_up"
 @export var input_down : String = "input_down"
 @export var input_push : String = "input_push"
+@export var input_kick : String = "input_kick" #K
+
 
 var last_direction: Vector2 = Vector2.RIGHT
 var speed : float = 0.0
@@ -38,6 +46,9 @@ var qp_left_signal : bool = false
 var qp_up_signal : bool = false
 var qp_down_signal : bool = false
 var air_height : float = 0.0
+
+#damit wir den style_handler benutzen können
+var StyleHandler
 
 func movement(delta):
 	if not in_trick:
@@ -65,7 +76,9 @@ func movement(delta):
 func kickflip(angle):
 	var sprite = get_node("AnimatedSprite2D")
 	if Input.is_action_pressed("kickflip") and speed > 0 and not in_trick:
-		in_trick = true 
+		in_trick = true
+		#BITTE ADDIEREN: check if in air. if on ramp but not in air then failed trick.
+		
 		match [angle]:
 			[var x] when x < 45 and  x >= -45:
 				sprite.offset = Vector2(0,-10)
@@ -79,6 +92,12 @@ func kickflip(angle):
 			[var x] when x < 135 and  x >= 45 :
 				sprite.offset = Vector2(0,-10)
 				sprite.play("kickflip_down")
+		 
+		#if on rails or in air then sends info
+		#calls the kickflip trick func in style script. (style script handles effects & UI)
+		StyleHandler.UpdateMoves(in_air, on_rails)
+		
+
 
 func no_kickflip():
 	var sprite = get_node("AnimatedSprite2D")
@@ -102,12 +121,14 @@ func select_sprite(dir):
 	return 1
 
 func _ready() -> void:
+	StyleHandler = $Style_handler
+	
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 	$"../quarterpipes_left".player_entered_pipe_left.connect(qp_left)
 
 func _physics_process(delta: float) -> void:
-	if onramp == 0:
+	if onramp == 0 or in_air == true:
 		var dir = movement(delta)
 		var angle = select_sprite(dir) 
 		kickflip(angle)
@@ -115,6 +136,8 @@ func _physics_process(delta: float) -> void:
 	quarterpipe_right(delta)
 	move_and_slide()
 
+
+#===========QUARTERPIPES===============
 func quarterpipe_left(delta):
 	if onramp == 0 and qp_left_signal:
 		onramp = -1
@@ -130,7 +153,8 @@ func quarterpipe_left(delta):
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
-			if onramp_speed < 0 and air_height <= 1.0:
+			if onramp_speed < 0 and air_height <= 1.0: #if just in air
+				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:
@@ -160,7 +184,8 @@ func quarterpipe_right(delta):
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
-			if onramp_speed < 0 and air_height <= 1.0:
+			if onramp_speed < 0 and air_height <= 1.0: #if just in air
+				in_air = true
 				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
 				air_height = 0.0
 		else:

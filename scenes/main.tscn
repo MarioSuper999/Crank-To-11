@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://fg0wwpkj1u40" path="res://scripts/music_script.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://kpyvwoa88wu1" path="res://scripts/quarterpipes_right.gd" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://pvqk72ugs6rl" path="res://scripts/quarterpipes_left.gd" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://bga4kr7lv8edx" path="res://scenes/style_handler.gd" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://d3r32hef3bw8g" path="res://sprites/Score_sprites.png" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scenes/big_score.gd" id="8_tipki"]
 
 [node name="Node2D" type="Node2D" unique_id=260346949]
 script = ExtResource("1_jyhfs")
@@ -22,5 +25,18 @@ script = ExtResource("4_tbgi4")
 
 [node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
 scale = Vector2(0.5, 0.5)
+
+[node name="Style_handler" type="Node2D" parent="Player" unique_id=1089613232]
+position = Vector2(-10, 4)
+script = ExtResource("6_tefeu")
+
+[node name="big_score" type="Sprite2D" parent="Player/Style_handler" unique_id=1579775906]
+position = Vector2(-164, 80)
+scale = Vector2(0.15, 0.15)
+script = ExtResource("8_tipki")
+spritesheet = ExtResource("7_o6xl0")
+
+[node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
+visible = false
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
