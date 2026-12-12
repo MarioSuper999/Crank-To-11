@@ -245,6 +245,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_g2els"]
+script/source = "extends Camera2D
+"
+
 [node name="Player" type="CharacterBody2D" unique_id=1213872136]
 position = Vector2(-1, 0)
 script = ExtResource("1_3vyb7")
@@ -259,3 +263,4 @@ animation = &"kickflip_left"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=728205673]
 zoom = Vector2(10, 10)
+script = SubResource("GDScript_g2els")
