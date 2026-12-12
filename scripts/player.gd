@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var camera: Camera2D = $Camera2D
 
 @export var can_move : bool = true
 @export var qp_radius : float = 10
@@ -9,7 +10,7 @@ extends CharacterBody2D
 @export var on_rails : bool = false #Timo, addiere eif set to true, wenn auf rails
 
 @export_group("Speeds")
-@export var max_speed : float = 125.0
+@export var max_speed : float = 150
 @export var smooth_speed := 0.1
 @export var smooth_speed_angle := 20
 @export var jump_velocity : float = 3
@@ -30,6 +31,7 @@ var weight_velocity : float = 0.0
 var weight_angle : float = 0.0
 var smooth_velocity : Vector2
 var target_direction : Vector2
+var last_in_air : bool = false
 var is_in_air : bool = false
 var in_trick := false
 var input_direction : Vector2 = Vector2.RIGHT
@@ -142,6 +144,10 @@ func _physics_process(delta: float) -> void:
 	quarterpipe_down(delta)
 	move_and_slide()
 
+func _process(_delta: float) -> void:
+	if last_in_air == true and last_in_air != in_air:
+		camera.screenshake(0.4)
+	last_in_air = in_air
 
 #===========QUARTERPIPES===============
 
