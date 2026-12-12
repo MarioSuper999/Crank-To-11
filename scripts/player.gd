@@ -7,7 +7,7 @@ extends CharacterBody2D
 @export_group("Speeds")
 @export var max_speed : float = 125.0
 @export var smooth_speed := 0.1
-@export var smooth_speed_angle := 10
+@export var smooth_speed_angle := 20
 @export var jump_velocity : float = 3
 @export_group("Input Actions")
 @export var input_left : String = "input_left"
@@ -30,6 +30,7 @@ var input_direction : Vector2 = Vector2.RIGHT
 var onramp_speed : float = 0.0
 var onramp_angle : float = 0.0
 var th_lipy : Vector2
+var side_speed : float = 0.0
 
 #quarterpipe signal bools
 var onramp : int = 0
@@ -105,6 +106,8 @@ func _ready() -> void:
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 	$"../quarterpipes_left".player_entered_pipe_left.connect(qp_left)
+	$"../quarterpipes_up".player_entered_pipe_up.connect(qp_up)
+	$"../quarterpipes_down".player_entered_pipe_down.connect(qp_down)
 
 func _physics_process(delta: float) -> void:
 	if onramp == 0:
@@ -113,6 +116,8 @@ func _physics_process(delta: float) -> void:
 		kickflip(angle)
 	quarterpipe_left(delta)
 	quarterpipe_right(delta)
+	quarterpipe_up(delta)
+	quarterpipe_down(delta)
 	move_and_slide()
 
 func quarterpipe_left(delta):
@@ -121,10 +126,12 @@ func quarterpipe_left(delta):
 		qp_left_signal = false
 		onramp_angle = 0.0
 		onramp_speed = -velocity.x
+		side_speed = velocity.y
 		th_lipy = Vector2(global_position.x - qp_radius, global_position.y - qp_radius)
 	if onramp == -1:
 		var collison_node = get_node("CollisionShape2D")
 		collison_node.disabled = true
+		th_lipy.y += side_speed * delta
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
@@ -136,14 +143,14 @@ func quarterpipe_left(delta):
 		else:
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
-			velocity = Vector2(-cos(onramp_angle), -sin(onramp_angle)) * onramp_speed
-			if onramp_angle <= 0.0 and onramp_speed < 0.0:
-				onramp = 0
-				velocity = Vector2(-onramp_speed, 0.0)
-				last_direction = Vector2.RIGHT
-				target_direction = Vector2.RIGHT
-				collison_node.disabled = false
-
+		var perpendicular_velocity := Vector2(-cos(onramp_angle), -sin(onramp_angle)) * onramp_speed
+		velocity = perpendicular_velocity + Vector2(0.0, side_speed)
+		if onramp_angle <= 0.0 and onramp_speed < 0.0:
+			onramp = 0
+			velocity = Vector2(-onramp_speed,side_speed)
+			last_direction = Vector2(-onramp_speed,side_speed).normalized()
+			target_direction = Vector2(-onramp_speed,side_speed).normalized()
+			collison_node.disabled = false
 
 func quarterpipe_right(delta):
 	if onramp == 0 and qp_right_signal:
@@ -151,10 +158,12 @@ func quarterpipe_right(delta):
 		qp_right_signal = false
 		onramp_angle = 0.0
 		onramp_speed = velocity.x
+		side_speed = velocity.y
 		th_lipy = Vector2(global_position.x + qp_radius, global_position.y - qp_radius)
 	if onramp == 1:
 		var collison_node = get_node("CollisionShape2D")
 		collison_node.disabled = true
+		th_lipy.y += side_speed * delta
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			onramp_angle = PI / 2.0
@@ -166,15 +175,81 @@ func quarterpipe_right(delta):
 		else:
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
-		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
+		var perpendicular_velocity := Vector2.from_angle(-onramp_angle) * onramp_speed
+		velocity = perpendicular_velocity + Vector2(0.0, side_speed)
 		if onramp_angle <= 0.0 and onramp_speed < 0.0:
 			onramp = 0
-			velocity = Vector2(onramp_speed, 0.0)
-			last_direction = Vector2.LEFT
-			target_direction = Vector2.LEFT
+			velocity = Vector2(onramp_speed,side_speed)
+			last_direction = Vector2(onramp_speed,side_speed).normalized()
+			target_direction = Vector2(onramp_speed,side_speed).normalized()
+			collison_node.disabled = false
+
+func quarterpipe_up(delta):
+	if onramp == 0 and qp_up_signal:
+		onramp = 2
+		qp_up_signal = false
+		onramp_angle = 0.0
+		onramp_speed = -velocity.y
+		side_speed = velocity.x
+		th_lipy = Vector2(global_position.x, global_position.y - qp_radius)
+	if onramp == 2:
+		var collison_node = get_node("CollisionShape2D")
+		collison_node.disabled = true
+		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
+		if onramp_angle >= PI / 2:
+			onramp_angle = PI / 2.0
+			velocity = Vector2(0.0, -onramp_speed)
+			air_height = th_lipy.y - global_position.y
+			if onramp_speed < 0 and air_height <= 0.0:
+				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
+				air_height = 0.0
+		else:
+			var angular_speed = onramp_speed / qp_radius
+			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
+		velocity.y = -onramp_speed
+		if onramp_angle <= 0.0 and onramp_speed < 0.0:
+			onramp = 0
+			velocity = Vector2(side_speed,-onramp_speed)
+			last_direction = Vector2(side_speed,-onramp_speed).normalized()
+			target_direction = Vector2(side_speed,-onramp_speed).normalized()
+			collison_node.disabled = false
+
+func quarterpipe_down(delta):
+	if onramp == 0 and qp_down_signal:
+		onramp = 3
+		qp_down_signal = false
+		onramp_angle = 0.0
+		onramp_speed = velocity.y
+		side_speed = velocity.x
+		th_lipy = Vector2(global_position.x, global_position.y)
+	if onramp == 3:
+		print("1")
+		var collison_node = get_node("CollisionShape2D")
+		collison_node.disabled = true
+		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
+		if onramp_angle >= PI / 2:
+			onramp_angle = PI / 2.0
+			velocity = Vector2(0.0, -onramp_speed)
+			air_height = th_lipy.y - global_position.y
+			if onramp_speed < 0 and air_height <= 0.0:
+				onramp_angle = (PI / 2.0) + (air_height / qp_radius)
+				air_height = 0.0
+		else:
+			var angular_speed = onramp_speed / qp_radius
+			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
+		velocity.y = onramp_speed * (cos(onramp_angle)-sin(onramp_angle))
+		if onramp_angle <= 0.0 and onramp_speed < 0.0:
+			onramp = 0
+			velocity = Vector2(side_speed,onramp_speed)
+			last_direction = Vector2(side_speed,onramp_speed).normalized()
+			target_direction = Vector2(side_speed,onramp_speed).normalized()
 			collison_node.disabled = false
 
 func qp_right(): #funktion fuer rechte quarterpipe
 	qp_right_signal = true
-func qp_left(): #funktion fuer rechte quarterpipe
+func qp_left(): #funktion fuer linke quarterpipe
 	qp_left_signal = true
+func qp_up(): #funktion fuer obere quarterpipe
+	qp_up_signal = true
+func qp_down(): #funktion fuer obere quarterpipe
+	qp_down_signal = true
