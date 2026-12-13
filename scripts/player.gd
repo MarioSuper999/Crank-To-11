@@ -108,6 +108,11 @@ func kickflip(angle):
 		
 		else:#failed trick
 			in_trick = false
+			$Effects.visible = true
+			$Effects.play("failed")
+			await $Effects.animation_finished
+			$Effects.stop()
+			$Effects.visible = false
 		
 		
 
@@ -196,6 +201,7 @@ func quarterpipe_left(delta):
 				air_height = 0.0
 		else:
 			in_air = false
+			$AnimatedSprite2D.offset = Vector2(0,0)
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(-cos(onramp_angle), -sin(onramp_angle)) * onramp_speed
@@ -229,6 +235,7 @@ func quarterpipe_right(delta):
 				air_height = 0.0
 		else:
 			in_air = false
+			$AnimatedSprite2D.offset = Vector2(0,0)
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2.from_angle(-onramp_angle) * onramp_speed
@@ -263,6 +270,7 @@ func quarterpipe_up(delta):
 				air_height = 0.0
 		else:
 			in_air = false
+			$AnimatedSprite2D.offset = Vector2(0,0)
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0,-onramp_speed)
@@ -297,6 +305,7 @@ func quarterpipe_down(delta):
 				air_height = 0.0
 		else:
 			in_air = false
+			$AnimatedSprite2D.offset = Vector2(0,0)
 			var angular_speed = onramp_speed / qp_radius
 			onramp_angle = min(onramp_angle + angular_speed * delta, PI / 2.0)
 		velocity = Vector2(0.0, onramp_speed * (cos(onramp_angle)-sin(onramp_angle)))
