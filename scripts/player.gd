@@ -186,6 +186,8 @@ func quarterpipe_left(delta):
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			in_air = true
+			$AnimatedSprite2D.offset = Vector2(0,-10)
+			$AnimatedSprite2D.play("qp_left")
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -217,6 +219,8 @@ func quarterpipe_right(delta):
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			in_air = true
+			$AnimatedSprite2D.offset = Vector2(0,-10)
+			$AnimatedSprite2D.play("qp_right")
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -248,6 +252,8 @@ func quarterpipe_up(delta):
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			in_air = true
+			$AnimatedSprite2D.offset = Vector2(0,-10)
+			$AnimatedSprite2D.play("qp_up")
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
@@ -280,6 +286,8 @@ func quarterpipe_down(delta):
 		onramp_speed -= get_gravity().y/5 * sin(onramp_angle) * delta
 		if onramp_angle >= PI / 2:
 			in_air = true
+			$AnimatedSprite2D.offset = Vector2(0,-10)
+			$AnimatedSprite2D.play("qp_down")
 			onramp_angle = PI / 2.0
 			velocity = Vector2(0.0, -onramp_speed)
 			air_height = th_lipy.y - global_position.y
