@@ -247,6 +247,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1213872136]
+y_sort_enabled = true
 position = Vector2(-1, 0)
 script = ExtResource("1_3vyb7")
 
