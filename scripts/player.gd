@@ -148,10 +148,18 @@ func _process(_delta: float) -> void:
 	if last_in_air == true and last_in_air != in_air:
 		camera.screenshake(0.4)
 	last_in_air = in_air
+
 	if onramp:
-		z_as_relative = false
-		z_index = 100
+		if onramp != 3:
+			print("1")
+			z_as_relative = false
+			z_index = 100
+		elif in_air:
+			print("2")
+			z_as_relative = false
+			z_index = 100
 	else: 
+		print("3")
 		z_as_relative = true
 		z_index = 0
 
