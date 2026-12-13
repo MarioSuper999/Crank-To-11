@@ -1,5 +1,5 @@
 extends Node2D
-@onready var player: CharacterBody2D = $Player
+@onready var player: CharacterBody2D = $"Y-SORT/Player"
 @onready var npc: CharacterBody2D = $NPC
 @export var navigation_region_2d: NavigationRegion2D
 

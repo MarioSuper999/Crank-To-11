@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
-@onready var player: CharacterBody2D = $"../Player"
+@onready var player: CharacterBody2D = $"../Y-SORT/Player"
+@onready var npc: CharacterBody2D = $"."
 @export var sprite_2d: Sprite2D
 
 
