@@ -8,10 +8,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6aock"]
 size = Vector2(10, 16)
 
-[node name="NPC" type="CharacterBody2D" unique_id=1418354435 node_paths=PackedStringArray("sprite_2d")]
+[node name="NPC" type="CharacterBody2D" unique_id=1418354435]
 scale = Vector2(0.65, 0.65)
 script = ExtResource("1_abqhh")
-sprite_2d = NodePath("Sprite2D")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=581092871]
 
@@ -30,3 +29,4 @@ debug_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1087643506]
 shape = SubResource("RectangleShape2D_6aock")
+disabled = true
