@@ -1,6 +1,7 @@
 extends Node2D
 @onready var player: CharacterBody2D = $"../Y-SORT/Player"
-@onready var style_handler: Node2D = $"../Y-SORT/Player/Style_handler"
+@onready var style_handler: Node2D = $"../Style_handler"
+
 
 
 const NPC = preload("uid://ndsxlx0pdarr")

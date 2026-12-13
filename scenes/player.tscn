@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnocjf3ax0ttp" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://be367iciyces4" path="res://sprites/Charactersheet.png" id="2_g2els"]
-[ext_resource type="Script" uid="uid://c1tofmyfnfcfb" path="res://scenes/camera.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://c1tofmyfnfcfb" path="res://scripts/camera.gd" id="3_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yj7vy"]
 radius = 4.0

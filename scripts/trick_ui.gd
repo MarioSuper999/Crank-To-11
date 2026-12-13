@@ -127,7 +127,9 @@ func check_key(key):
 
 func _process(_delta: float) -> void:
 	global_position = player.global_position - Vector2(0,-75)
-	print(succesful)
+	print(player.global_position)
+	print(global_position)
+	
 
 func _ready() -> void:
 	dial_1.visible = false
