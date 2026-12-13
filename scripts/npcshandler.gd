@@ -5,21 +5,22 @@ extends Node2D
 
 
 const NPC = preload("uid://ndsxlx0pdarr")
-const crankscore := 100
-var crankexpo := 1
-@onready var playerscore : int = style_handler.Player_Score:
-	set(value):
-		if value > crankscore ** crankexpo:
-			new_npc(randi_range(0,1))
-			crankexpo += 0.25
-		
+const crankscore := 20
+var crankexpo := 1.0
+@onready var playerscore : int = style_handler.Player_Score
+@onready var lastscore = style_handler.Player_Score
 		
 
 func _ready() -> void:
 	pass
 	
 func _process(_delta: float) -> void:
-	pass
+	if style_handler.Player_Score != lastscore:
+		if style_handler.Player_Score > crankscore ** crankexpo:
+				new_npc(randi_range(0,1))
+				crankexpo += 0.25
+				print("gr")
+				lastscore = style_handler.Player_Score
 	
 func new_npc(eorf : int):
 	var house_colliders = $"../Y-SORT/HouseCollision".get_children()
