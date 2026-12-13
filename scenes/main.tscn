@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
 [ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scenes/little_score.gd" id="12_eb6dy"]
+[ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scenes/trick_ui.gd" id="13_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://ndsxlx0pdarr" path="res://scenes/npc.tscn" id="13_trceg"]
 [ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
@@ -233,6 +234,7 @@ spin_speed = 0.01
 [node name="Trick_UI" type="Node2D" parent="Y-SORT/Player" unique_id=1239472150]
 position = Vector2(10, 152)
 scale = Vector2(2, 2)
+script = ExtResource("13_jbj1t")
 
 [node name="Boombox" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=1506927967]
 position = Vector2(42, -54)

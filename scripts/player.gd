@@ -51,7 +51,7 @@ var air_height : float = 0.0
 
 #damit wir den style_handler benutzen können
 var StyleHandler
-var Trick_UI
+@onready var Trick_UI = $Trick_UI
 
 func movement(delta):
 	if not in_trick:
@@ -135,7 +135,6 @@ func select_sprite(dir):
 
 func _ready() -> void:
 	StyleHandler = $Style_handler
-	Trick_UI = $Trick_UI
 
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)

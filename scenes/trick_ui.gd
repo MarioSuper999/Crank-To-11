@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal trick_input_finished(success)
@@ -14,14 +13,14 @@ var possible_keys = [KEY_U, KEY_I, KEY_O, KEY_P,
 					KEY_V, KEY_B, KEY_N, KEY_M]
 
 @onready var boombox = $Boombox
-@onready var dial_1 = $Boombox/dial_1
-@onready var dial_2 = $Boombox/dial_2
-@onready var dial_3 = $Boombox/dial_3
-@onready var TextBoxes = $Boombox/button_text
+@onready var dial_1 = $dial_1
+@onready var dial_2 = $dial_2
+@onready var dial_3 = $dial_3
+@onready var TextBoxes = $button_text
 
-@onready var dial_1_pos = $Boombox/dial_1.position
-@onready var dial_2_pos = $Boombox/dial_2.position
-@onready var dial_3_pos = $Boombox/dial_3.position
+@onready var dial_1_pos = $dial_1.position
+@onready var dial_2_pos = $dial_2.position
+@onready var dial_3_pos = $dial_3.position
 
 var trick_keys = []
 var cur_key = 0
