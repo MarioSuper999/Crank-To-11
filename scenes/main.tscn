@@ -230,31 +230,31 @@ script = ExtResource("12_eb6dy")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
 
-[node name="Player#Trick_UI" type="Node2D" parent="Y-SORT/Player" unique_id=1239472150]
+[node name="Trick_UI" type="Node2D" parent="Y-SORT/Player" unique_id=1239472150]
 position = Vector2(10, 152)
 scale = Vector2(2, 2)
 
-[node name="Player_Trick_UI#Boombox" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1506927967]
+[node name="Boombox" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=1506927967]
 position = Vector2(42, -54)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("14_a8y0u")
 
-[node name="Player_Trick_UI_Boombox#dial_1" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1197122000]
+[node name="dial_1" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=1197122000]
 position = Vector2(32, -41)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#dial_2" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=301445756]
+[node name="dial_2" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=301445756]
 position = Vector2(44, -41)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#dial_3" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=510401168]
+[node name="dial_3" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=510401168]
 position = Vector2(55, -40)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#button_text" type="RichTextLabel" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1156797835]
+[node name="button_text" type="RichTextLabel" parent="Y-SORT/Player/Trick_UI" unique_id=1156797835]
 offset_left = 31.999992
 offset_top = -36.999985
 offset_right = 371.0
