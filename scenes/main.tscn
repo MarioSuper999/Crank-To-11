@@ -11,9 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://d3r32hef3bw8g" path="res://sprites/Score_sprites.png" id="8_d3r32"]
 [ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
-[ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scenes/little_score.gd" id="12_eb6dy"]
-[ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scenes/trick_ui.gd" id="13_jbj1t"]
-[ext_resource type="PackedScene" uid="uid://ndsxlx0pdarr" path="res://scenes/npc.tscn" id="13_trceg"]
+[ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scripts/little_score.gd" id="12_eb6dy"]
+[ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scripts/trick_ui.gd" id="13_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
 [ext_resource type="Script" uid="uid://dvj10jpu8ewsb" path="res://scripts/npcshandler.gd" id="15_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
@@ -213,59 +212,6 @@ script = ExtResource("6_o6xl0")
 
 [node name="Player" parent="Y-SORT" unique_id=1213872136 instance=ExtResource("1_o5qli")]
 scale = Vector2(0.5, 0.5)
-
-[node name="Style_handler" type="Node2D" parent="Y-SORT/Player" unique_id=1089613232]
-position = Vector2(-10, 4)
-script = ExtResource("7_bga4k")
-
-[node name="big_score" type="Sprite2D" parent="Y-SORT/Player/Style_handler" unique_id=1579775906]
-position = Vector2(-164, 80)
-scale = Vector2(0.15, 0.15)
-script = ExtResource("9_vaex4")
-spritesheet = ExtResource("8_d3r32")
-
-[node name="little_score" type="Sprite2D" parent="Y-SORT/Player/Style_handler" unique_id=700654634]
-visible = false
-position = Vector2(-158, 48)
-scale = Vector2(0.07, 0.07)
-script = ExtResource("12_eb6dy")
-spritesheet = ExtResource("8_d3r32")
-spin_speed = 0.01
-
-[node name="Trick_UI" type="Node2D" parent="Y-SORT/Player" unique_id=1239472150]
-position = Vector2(10, 152)
-scale = Vector2(2, 2)
-script = ExtResource("13_jbj1t")
-
-[node name="Boombox" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=1506927967]
-position = Vector2(42, -54)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("14_a8y0u")
-
-[node name="dial_1" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=1197122000]
-position = Vector2(32, -41)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("15_jkv2x")
-
-[node name="dial_2" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=301445756]
-position = Vector2(44, -41)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("15_jkv2x")
-
-[node name="dial_3" type="Sprite2D" parent="Y-SORT/Player/Trick_UI" unique_id=510401168]
-position = Vector2(55, -40)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("15_jkv2x")
-
-[node name="button_text" type="RichTextLabel" parent="Y-SORT/Player/Trick_UI" unique_id=1156797835]
-offset_left = 31.999992
-offset_top = -36.999985
-offset_right = 371.0
-offset_bottom = 3.0000305
-scale = Vector2(0.24, 0.24)
-text = "1         2        3"
-fit_content = true
-autowrap_mode = 0
 
 [node name="Camera2D2" type="Camera2D" parent="Y-SORT" unique_id=401330063]
 
@@ -552,37 +498,62 @@ shape = SubResource("RectangleShape2D_pct73")
 position = Vector2(-208, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="Player#Trick_UI" type="Node2D" parent="." unique_id=1239472150]
-position = Vector2(4, 76)
+[node name="Style_handler" type="Node2D" parent="." unique_id=1089613232]
+position = Vector2(-6, 2)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("7_bga4k")
 
-[node name="Player_Trick_UI#Boombox" type="Sprite2D" parent="." unique_id=1506927967]
-position = Vector2(100, -22)
+[node name="big_score" type="Sprite2D" parent="Style_handler" unique_id=1579775906]
+position = Vector2(-164, 80)
 scale = Vector2(0.15, 0.15)
+script = ExtResource("9_vaex4")
+spritesheet = ExtResource("8_d3r32")
+
+[node name="little_score" type="Sprite2D" parent="Style_handler" unique_id=700654634]
+visible = false
+position = Vector2(-158, 48)
+scale = Vector2(0.07, 0.07)
+script = ExtResource("12_eb6dy")
+spritesheet = ExtResource("8_d3r32")
+spin_speed = 0.01
+
+[node name="Trick_UI" type="Node2D" parent="." unique_id=1239472150]
+position = Vector2(4, 76)
+script = ExtResource("13_jbj1t")
+
+[node name="Boombox" type="Sprite2D" parent="Trick_UI" unique_id=1506927967]
+position = Vector2(42, -54)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("14_a8y0u")
 
-[node name="Player_Trick_UI_Boombox#dial_1" type="Sprite2D" parent="." unique_id=1197122000]
-position = Vector2(-120, 173.33333)
+[node name="dial_1" type="Sprite2D" parent="Trick_UI" unique_id=1197122000]
+position = Vector2(32, -41)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#dial_2" type="Sprite2D" parent="." unique_id=301445756]
-position = Vector2(13.333313, 160)
+[node name="dial_2" type="Sprite2D" parent="Trick_UI" unique_id=301445756]
+position = Vector2(44, -41)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#dial_3" type="Sprite2D" parent="." unique_id=510401168]
-position = Vector2(160, 173.33336)
+[node name="dial_3" type="Sprite2D" parent="Trick_UI" unique_id=510401168]
+position = Vector2(55, -40)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="Player_Trick_UI_Boombox#button_text" type="RichTextLabel" parent="." unique_id=1156797835]
-offset_left = -119.99999
-offset_top = 213.33334
-offset_right = 219.0
-offset_bottom = 253.33336
-scale = Vector2(3, 3)
+[node name="button_text" type="RichTextLabel" parent="Trick_UI" unique_id=1156797835]
+offset_left = 31.999992
+offset_top = -36.999985
+offset_right = 371.0
+offset_bottom = 3.0000305
+scale = Vector2(0.24, 0.24)
 text = "1         2        3"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Camera2D2" type="Camera2D" parent="." unique_id=955675098]
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=1863083436]
+
+[node name="Camera2D3" type="Camera2D" parent="." unique_id=955675098]
 
 [node name="NPCS" type="Node2D" parent="." unique_id=1559420532]
 script = ExtResource("15_jbj1t")
