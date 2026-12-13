@@ -204,12 +204,12 @@ spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
 
 [node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
+visible = false
 position = Vector2(-158, 48)
 scale = Vector2(0.07, 0.07)
 script = ExtResource("12_eb6dy")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
-visible = false
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
 
