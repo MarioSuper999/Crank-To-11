@@ -36,7 +36,7 @@ func get_progression(x):
 	return instruments["2"][str(x)]
 
 func play_music():
-	var score = 4
+	var score = 1
 	if player_score > 500:
 		score = 4
 	elif player_score > 300:
