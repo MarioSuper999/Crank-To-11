@@ -2,7 +2,7 @@ extends Sprite2D
 
 @export var spritesheet: Texture2D
 @export var curpos : Vector2
-@export var spin_speed : float = 0.1
+@export var spin_length : float = 1 #soll nur einen sekunde sein
 
 var cur_score = 0
 
@@ -16,7 +16,7 @@ func update_score(score):
 
 		draw_score(cur_score)
 
-		await get_tree().create_timer(spin_speed).timeout
+		await get_tree().create_timer(roundi(spin_length/score)).timeout
 
 
 func draw_score(score):

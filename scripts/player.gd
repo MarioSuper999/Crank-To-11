@@ -51,6 +51,7 @@ var air_height : float = 0.0
 
 #damit wir den style_handler benutzen können
 var StyleHandler
+var Trick_UI
 
 func movement(delta):
 	if not in_trick:
@@ -83,23 +84,31 @@ func kickflip(angle):
 		in_trick = true
 		#BITTE ADDIEREN: check if in air. if on ramp but not in air then failed trick.
 		
-		match [angle]:
-			[var x] when x < 45 and  x >= -45:
-				sprite.offset = Vector2(0,-10)
-				sprite.play("kickflip_right")
-			[var x] when x < -135 or x >= 135 :
-				sprite.offset = Vector2(0,-10)
-				sprite.play("kickflip_left")
-			[var x] when x < -45 and  x >= -135 :
-				sprite.offset = Vector2(0,-10)
-				sprite.play("kickflip_up")
-			[var x] when x < 135 and  x >= 45 :
-				sprite.offset = Vector2(0,-10)
-				sprite.play("kickflip_down")
+		#goes to the trick_UI. Player needs to do the trick for animation to be called
+		#if succesfull trick, then it does kickflip. the else is pass bc later will be failed trick
+		#the count is held in the Trick_UI, where effects are also done
+		if(await Trick_UI.trick_welldone()):
+			match [angle]:
+				[var x] when x < 45 and  x >= -45:
+					sprite.offset = Vector2(0,-10)
+					sprite.play("kickflip_right")
+				[var x] when x < -135 or x >= 135 :
+					sprite.offset = Vector2(0,-10)
+					sprite.play("kickflip_left")
+				[var x] when x < -45 and  x >= -135 :
+					sprite.offset = Vector2(0,-10)
+					sprite.play("kickflip_up")
+				[var x] when x < 135 and  x >= 45 :
+					sprite.offset = Vector2(0,-10)
+					sprite.play("kickflip_down")
 		 
-		#if on rails or in air then sends info
-		#calls the kickflip trick func in style script. (style script handles effects & UI)
-		StyleHandler.UpdateMoves(in_air, on_rails)
+			#if on rails or in air then sends info
+			#calls the kickflip trick func in style script. (style script handles effects & UI)
+			StyleHandler.UpdateMoves(in_air, on_rails)
+		
+		else:#failed trick
+			pass
+		
 		
 
 
@@ -126,6 +135,7 @@ func select_sprite(dir):
 
 func _ready() -> void:
 	StyleHandler = $Style_handler
+	Trick_UI = $Trick_UI
 
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)

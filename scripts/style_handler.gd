@@ -3,11 +3,7 @@ extends Node2D
 #die meisten varibalen sind nd @export eif da man sie in editor nd ändern muss.
 #ausser die combos, da falls man etwas tuffes beim playtesting macht, soll man ein combo addieren können
 
-#all keys that can be picked for tricks
-#possible_keys.pick_random() to pick them
-var possible_keys = [KEY_U, KEY_I, KEY_O, KEY_P,
-					KEY_G, KEY_H, KEY_J, KEY_L,
-					KEY_V, KEY_B, KEY_N, KEY_M]
+
 
 
 #IHR KÖNNT EURE EIGENE DINGE ADDIEREN. DA IST EIF ANFANG WEG PUSHEN
@@ -47,7 +43,7 @@ func UpdateMoves(in_air, on_rails):
 		last_moves = []
 
 
-func UpdateCombos():
+func UpdateCombos():  #ADD THE EFFECTS FOR SUPER TRICK ETC. FROM EFFECTS SPRITESHEET
 	if(last_moves in super_combos):
 		multiplier = 3
 	if(last_moves in normal_combos):
@@ -57,13 +53,13 @@ func UpdateCombos():
 		
 	for move in last_moves:
 		if(move == "rail"):
-			cur_amount+=10
-		if(move == "ramp"):
 			cur_amount+=7
-		else:
+		if(move == "ramp"):
 			cur_amount+=5
+		else:
+			cur_amount+=3
 	
-	Player_Score+=cur_amount
+	Player_Score+=multiplier*cur_amount
 	#writes down the multiplier x cur_amount on screen above the score for 1 sec (pop up and down)
 	little_score.update_score(multiplier, cur_amount)
 	#updates score on screen. go-up effekt wir in big_score handelt

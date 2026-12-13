@@ -12,6 +12,10 @@
 [ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
 [ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scenes/little_score.gd" id="12_eb6dy"]
+[ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scenes/trick_ui.gd" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dghre3ca6qfop" path="res://sprites/Effekt_Spritesheet.png" id="14_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_85g3d"]
 tile_data = PackedInt32Array(0, 196608, 1, 65536, 196608, 2, 131072, 196608, 2, 196608, 196608, 2, 1, 262144, 1, 65537, 262144, 2, 131073, 262144, 3, 196609, 262144, 3, 2, 327680, 1, 65538, 327680, 3, 131074, 327680, 3, 196610, 327680, 2)
@@ -201,7 +205,6 @@ position = Vector2(-164, 80)
 scale = Vector2(0.15, 0.15)
 script = ExtResource("9_vaex4")
 spritesheet = ExtResource("8_d3r32")
-spin_speed = 0.01
 
 [node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
 visible = false
@@ -210,6 +213,38 @@ scale = Vector2(0.07, 0.07)
 script = ExtResource("12_eb6dy")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
+
+[node name="Trick_UI" type="Node2D" parent="Player" unique_id=1239472150]
+position = Vector2(4, 76)
+script = ExtResource("13_trceg")
+effect_sheet = ExtResource("14_jbj1t")
+
+[node name="Boombox" type="Sprite2D" parent="Player/Trick_UI" unique_id=1506927967]
+position = Vector2(100, -22)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("14_a8y0u")
+
+[node name="dial_1" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=1197122000]
+position = Vector2(-120, 173.33333)
+texture = ExtResource("15_jkv2x")
+
+[node name="dial_2" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=301445756]
+position = Vector2(13.333313, 160)
+texture = ExtResource("15_jkv2x")
+
+[node name="dial_3" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=510401168]
+position = Vector2(160, 173.33336)
+texture = ExtResource("15_jkv2x")
+
+[node name="button_text" type="RichTextLabel" parent="Player/Trick_UI/Boombox" unique_id=1156797835]
+offset_left = -119.99999
+offset_top = 213.33334
+offset_right = 219.0
+offset_bottom = 253.33336
+scale = Vector2(3, 3)
+text = "1         2        3"
+fit_content = true
+autowrap_mode = 0
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
 
