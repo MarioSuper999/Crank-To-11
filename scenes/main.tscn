@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scenes/trick_ui.gd" id="13_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://ndsxlx0pdarr" path="res://scenes/npc.tscn" id="13_trceg"]
 [ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
+[ext_resource type="Script" uid="uid://dvj10jpu8ewsb" path="res://scripts/npcshandler.gd" id="15_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_6aock"]
@@ -553,5 +554,34 @@ autowrap_mode = 0
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=1863083436]
 
-[node name="NPC" parent="." unique_id=1418354435 instance=ExtResource("13_trceg")]
-position = Vector2(-247, 29)
+[node name="Player_Trick_UI#Boombox" type="Sprite2D" parent="." unique_id=1506927967]
+position = Vector2(100, -22)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("14_a8y0u")
+
+[node name="Player_Trick_UI_Boombox#dial_1" type="Sprite2D" parent="." unique_id=1197122000]
+position = Vector2(-120, 173.33333)
+texture = ExtResource("15_jkv2x")
+
+[node name="Player_Trick_UI_Boombox#dial_2" type="Sprite2D" parent="." unique_id=301445756]
+position = Vector2(13.333313, 160)
+texture = ExtResource("15_jkv2x")
+
+[node name="Player_Trick_UI_Boombox#dial_3" type="Sprite2D" parent="." unique_id=510401168]
+position = Vector2(160, 173.33336)
+texture = ExtResource("15_jkv2x")
+
+[node name="Player_Trick_UI_Boombox#button_text" type="RichTextLabel" parent="." unique_id=1156797835]
+offset_left = -119.99999
+offset_top = 213.33334
+offset_right = 219.0
+offset_bottom = 253.33336
+scale = Vector2(3, 3)
+text = "1         2        3"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=955675098]
+
+[node name="NPCS" type="Node2D" parent="." unique_id=1559420532]
+script = ExtResource("15_jbj1t")

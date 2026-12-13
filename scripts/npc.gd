@@ -1,16 +1,21 @@
 extends CharacterBody2D
 
+
+@onready var player: CharacterBody2D = $"../../Y-SORT/Player"
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
-@onready var player: CharacterBody2D = $"../Y-SORT/Player"
 @onready var npc: CharacterBody2D = $"."
-@export var sprite_2d: Sprite2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
 
 
 var anger : float = 0.0
 var anger_threshold : float = 67.69
 var playerposition : Vector2
 var direction: Vector2
-@onready var npctype := randi_range(0,3)
+@onready var npctype : int
+
+func _ready() -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	navigation_agent_2d.target_position = player.global_position
