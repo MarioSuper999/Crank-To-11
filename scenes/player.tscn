@@ -119,6 +119,22 @@ region = Rect2(66, 110, 22, 44)
 atlas = ExtResource("2_g2els")
 region = Rect2(0, 110, 22, 44)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
+atlas = ExtResource("2_g2els")
+region = Rect2(66, 198, 22, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
+atlas = ExtResource("2_g2els")
+region = Rect2(22, 198, 22, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl8cc"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 198, 22, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_487ah"]
+atlas = ExtResource("2_g2els")
+region = Rect2(44, 198, 22, 44)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_bb5cb"]
 animations = [{
 "frames": [{
@@ -244,6 +260,38 @@ animations = [{
 "loop": 0,
 "name": &"kickflip_up",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqfne")
+}],
+"loop": 1,
+"name": &"qp_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnwbv")
+}],
+"loop": 1,
+"name": &"qp_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl8cc")
+}],
+"loop": 1,
+"name": &"qp_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_487ah")
+}],
+"loop": 1,
+"name": &"qp_up",
+"speed": 5.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1213872136]
@@ -257,7 +305,7 @@ shape = SubResource("CircleShape2D_yj7vy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1122698838]
 sprite_frames = SubResource("SpriteFrames_bb5cb")
-animation = &"kickflip_left"
+animation = &"qp_left"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=728205673]
 zoom = Vector2(10, 10)

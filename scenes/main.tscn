@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scripts/little_score.gd" id="12_eb6dy"]
 [ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scripts/trick_ui.gd" id="13_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dghre3ca6qfop" path="res://sprites/Effekt_Spritesheet.png" id="14_jbj1t"]
 [ext_resource type="Script" uid="uid://dvj10jpu8ewsb" path="res://scripts/npcshandler.gd" id="15_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
 
@@ -174,6 +175,80 @@ pattern_6 = SubResource("TileMapPattern_a8y0u")
 pattern_7 = SubResource("TileMapPattern_jkv2x")
 pattern_8 = SubResource("TileMapPattern_jbj1t")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(0, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(256, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(512, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(768, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc10j"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(0, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscy8"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(256, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm3ni"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(512, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6deb"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(768, 1280, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6aock"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muem4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqmmt")
+}],
+"loop": 0,
+"name": &"failed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc10j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jscy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm3ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6deb")
+}],
+"loop": 0,
+"name": &"normal trick",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pct73"]
 size = Vector2(64, 64)
 
@@ -221,6 +296,12 @@ script = ExtResource("6_o6xl0")
 
 [node name="Player" parent="Y-SORT" unique_id=1213872136 instance=ExtResource("1_o5qli")]
 scale = Vector2(0.5, 0.5)
+
+[node name="Effects" type="AnimatedSprite2D" parent="Y-SORT/Player" unique_id=1172723569]
+visible = false
+scale = Vector2(0.13, 0.13)
+sprite_frames = SubResource("SpriteFrames_6aock")
+animation = &"normal trick"
 
 [node name="Camera2D2" type="Camera2D" parent="Y-SORT" unique_id=401330063]
 
