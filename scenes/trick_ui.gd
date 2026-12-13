@@ -120,4 +120,8 @@ func check_key(key):
 
 
 func _ready() -> void:
+	dial_1.visible = false
+	dial_2.visible = false
+	dial_3.visible = false
 	boombox.visible = false
+	TextBoxes.visible = false
