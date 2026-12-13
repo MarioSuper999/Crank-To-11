@@ -12,11 +12,9 @@
 [ext_resource type="Script" uid="uid://vaex4bp4cj5f" path="res://scripts/big_score.gd" id="9_vaex4"]
 [ext_resource type="Texture2D" uid="uid://5xrywtou0c8d" path="res://sprites/propsheet.png" id="10_tipki"]
 [ext_resource type="Script" uid="uid://wnf3vcaqbf6x" path="res://scenes/little_score.gd" id="12_eb6dy"]
-[ext_resource type="Script" uid="uid://djyaedwcgyc21" path="res://scenes/trick_ui.gd" id="13_trceg"]
-[ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
-[ext_resource type="Texture2D" uid="uid://dghre3ca6qfop" path="res://sprites/Effekt_Spritesheet.png" id="14_jbj1t"]
-[ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://ndsxlx0pdarr" path="res://scenes/npc.tscn" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://qyrc86u2jpsj" path="res://sprites/boombox_big.png" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://bw7eoi77vh3xs" path="res://sprites/boombox_dial.png" id="15_jkv2x"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_6aock"]
 vertices = PackedVector2Array(170, 486, -502, 458, -138, 457, -54, 457, -26, 458, -166, 122, -137, 121, -53, 121, -26, 122, 394, 150, -502, -214, -474, -215, -390, -215, -362, -214, 394, -186, 395, -214, 422, -550, 422, 598, 394, -102, -838, 598, -726, 570, -698, 570, 395, -298, 311, -298, -726, -326, -698, -326, 310, 150, -726, 122, -474, 122, 394, 262, 310, 262, -726, 234, -586, 234, 394, 374, 310, 374, -614, 346, -474, 346, 310, -186, -614, -214, -586, -214, 170, -74, 86, -74, -726, -102, -698, -102, 86, 486, -726, 458, -698, 458, 282, 38, 198, 38, -502, 10, -474, 10, 394, -410, 310, -410, -390, -438, 86, -438, 394, -326, 394, -438, -810, 570, 394, -522, -838, -550, -810, 486, 310, -522, 310, 458, 394, 458, 170, 570, 58, 458, 58, 374, -26, 38, -53, 37, -26, 374, -54, 373, 311, -214, -362, -298, -390, -299, -502, -298, -474, -299, -166, 38, -137, 37, -502, 374, -138, 373, 86, 10, -54, 10, -54, -74, -138, -74, 198, 122, 170, 122, 170, 38, 86, 38, 310, 234, 282, 234, 282, 150, 198, 150, 310, 346, 282, 346, 282, 262, 198, 262, -586, 374, -698, 346, 86, 570, -390, 570, -390, 486, -474, 486, -810, 458, 310, -438, 282, -438, 282, -522, 198, -522, 310, -326, 58, -326, 58, -410, -26, -410, 282, -214, 282, -298, 198, -298, 310, -102, 282, -102, 282, -186, 198, -186, 282, 122, 170, 10, 198, -102, 58, -102, 58, -186, -26, -102, -54, -102, -26, -186, -54, -186, 198, -438, 170, -438, 170, -522, 86, -522, 198, -214, 170, -214, 170, -298, 86, -298, 394, 346, 198, 346, 170, 346, 170, 262, 86, 262, -138, -102, -166, -102, -138, -186, -166, -186, 86, 122, 58, 122, 58, 38, -250, 38, -586, 10, 86, 346, 58, 346, 58, 262, -26, 262, -390, -522, -474, -522, -474, -438, -502, -410, -586, -410, 86, -214, 58, -214, 58, -298, -26, -298, 394, 234, 198, 234, 58, 234, 58, 150, -26, 150, -250, -102, -278, -102, -250, -186, -278, -186, -138, 10, -166, 10, -166, -74, -250, -74, -26, 234, -54, 234, -54, 150, -138, 150, -26, 346, -166, 346, -166, 262, -250, 262, -810, 234, -26, -214, -54, -214, -54, -298, -138, -298, -26, -326, -278, -326, -278, -410, -362, -410, -362, -326, -502, -326, -362, -186, -698, -214, -362, -102, -390, -102, -390, -186, -474, -186, -250, 10, -278, 10, -278, -74, -362, -74, -810, -102, -138, 234, -278, 234, -278, 150, -362, 150, -810, 122, -138, -214, -166, -214, -166, -298, -250, -298, -810, -326, -474, -102, -614, -102, -614, -186, -698, -186, -362, 10, -390, 10, -390, -74, -474, -74, -250, 346, -278, 346, -278, 262, -362, 262, -250, -214, -278, -214, -278, -298, -586, -298, -250, 122, -390, 122, -390, 38, -474, 38, -502, -74, -586, -74, -726, 38, -362, 234, -390, 234, -390, 150, -474, 150, -362, 346, -390, 346, -390, 262, -474, 262, -586, 458, -614, 458, -614, 374, -698, 374, -726, -186, -698, -298, -810, -186, -810, 38, -474, 234, -502, 234, -502, 150, -586, 150, -614, 262, -698, 262, -726, 374, -810, 374, -474, 570, -502, 570, -502, 486, -586, 486, -726, 150, -810, 150, -614, -298, -586, -326, -614, -326, -614, -410, -698, -410, -586, 570, -614, 570, -614, 486, -698, 486, -726, -410, -810, -410, -726, 486)
@@ -232,39 +230,40 @@ script = ExtResource("12_eb6dy")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
 
-[node name="Trick_UI" type="Node2D" parent="Player" unique_id=1239472150]
-position = Vector2(4, 76)
-script = ExtResource("13_trceg")
-effect_sheet = ExtResource("14_jbj1t")
+[node name="Player#Trick_UI" type="Node2D" parent="Y-SORT/Player" unique_id=1239472150]
+position = Vector2(10, 152)
+scale = Vector2(2, 2)
 
-[node name="Boombox" type="Sprite2D" parent="Player/Trick_UI" unique_id=1506927967]
-position = Vector2(100, -22)
-scale = Vector2(0.15, 0.15)
+[node name="Player_Trick_UI#Boombox" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1506927967]
+position = Vector2(42, -54)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("14_a8y0u")
 
-[node name="dial_1" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=1197122000]
-position = Vector2(-120, 173.33333)
+[node name="Player_Trick_UI_Boombox#dial_1" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1197122000]
+position = Vector2(32, -41)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="dial_2" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=301445756]
-position = Vector2(13.333313, 160)
+[node name="Player_Trick_UI_Boombox#dial_2" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=301445756]
+position = Vector2(44, -41)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="dial_3" type="Sprite2D" parent="Player/Trick_UI/Boombox" unique_id=510401168]
-position = Vector2(160, 173.33336)
+[node name="Player_Trick_UI_Boombox#dial_3" type="Sprite2D" parent="Y-SORT/Player/Player#Trick_UI" unique_id=510401168]
+position = Vector2(55, -40)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_jkv2x")
 
-[node name="button_text" type="RichTextLabel" parent="Player/Trick_UI/Boombox" unique_id=1156797835]
-offset_left = -119.99999
-offset_top = 213.33334
-offset_right = 219.0
-offset_bottom = 253.33336
-scale = Vector2(3, 3)
+[node name="Player_Trick_UI_Boombox#button_text" type="RichTextLabel" parent="Y-SORT/Player/Player#Trick_UI" unique_id=1156797835]
+offset_left = 31.999992
+offset_top = -36.999985
+offset_right = 371.0
+offset_bottom = 3.0000305
+scale = Vector2(0.24, 0.24)
 text = "1         2        3"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
 [node name="Camera2D2" type="Camera2D" parent="Y-SORT" unique_id=401330063]
 
 [node name="HouseCollision" type="StaticBody2D" parent="Y-SORT" unique_id=1276153034 groups=["navigation_polygon_source_geometry_group"]]
@@ -549,6 +548,8 @@ shape = SubResource("RectangleShape2D_pct73")
 [node name="CollisionShape2D39" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2026198870 groups=["navigation_polygon_source_geometry_group"]]
 position = Vector2(-208, 80)
 shape = SubResource("RectangleShape2D_pct73")
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=1863083436]
 
 [node name="NPC" parent="." unique_id=1418354435 instance=ExtResource("13_trceg")]
 position = Vector2(-247, 29)
