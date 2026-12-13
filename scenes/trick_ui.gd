@@ -17,6 +17,7 @@ var possible_keys = [KEY_U, KEY_I, KEY_O, KEY_P,
 @onready var dial_2 = $dial_2
 @onready var dial_3 = $dial_3
 @onready var TextBoxes = $button_text
+@onready var player: CharacterBody2D = $"../Y-SORT/Player"
 
 @onready var dial_1_pos = $dial_1.position
 @onready var dial_2_pos = $dial_2.position
@@ -38,6 +39,8 @@ func trick_welldone():
 	dial_2.visible = false
 	dial_3.visible = false
 
+	TextBoxes.visible = true
+	
 	trick_keys = []
 
 	for i in range(amount):
@@ -72,6 +75,10 @@ func trick_welldone():
 
 	input_active = false
 	boombox.visible = false
+	dial_1.visible = false
+	dial_2.visible = false
+	dial_3.visible = false
+	TextBoxes.visible = false
 	if(Trick_Count==3):
 		Trick_Count = 0
 
@@ -118,6 +125,9 @@ func check_key(key):
 		input_active = false
 		trick_input_finished.emit(true)
 
+func _process(_delta: float) -> void:
+	global_position = player.global_position - Vector2(0,-75)
+	print(succesful)
 
 func _ready() -> void:
 	dial_1.visible = false

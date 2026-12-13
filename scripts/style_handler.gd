@@ -13,6 +13,7 @@ extends Node2D
 @export var super_combos = [["normal", "rail", "ramp"], ["normal", "ramp", "rail"], 
 							["ramp", "normal", "rail"], ["ramp", "rail", "normal"], 
 							["rail", "normal", "ramp"], ["rail", "ramp", "normal"]]
+@onready var player: CharacterBody2D = $"../Y-SORT/Player"
 
 #weil man nicht mit etwas anfängt
 var Player_Score
@@ -66,7 +67,8 @@ func UpdateCombos():  #ADD THE EFFECTS FOR SUPER TRICK ETC. FROM EFFECTS SPRITES
 	big_score.update_score(Player_Score)
 	cur_amount = 0
 
-
+func _process(_delta: float) -> void:
+	global_position = player.global_position
 
 func _ready() -> void:
 	Player_Score = 0

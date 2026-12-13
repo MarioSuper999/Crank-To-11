@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var camera: Camera2D = $Camera2D
+@onready var style_handler: Node2D = $"../../Style_handler"
+@onready var trick_ui: Node2D = $"../../Trick_UI"
 
 @export var can_move : bool = true
 @export var qp_radius : float = 10
@@ -50,8 +52,6 @@ var qp_down_signal : bool = false
 var air_height : float = 0.0
 
 #damit wir den style_handler benutzen können
-var StyleHandler
-@onready var Trick_UI = $Trick_UI
 
 func movement(delta):
 	if not in_trick:
@@ -86,8 +86,8 @@ func kickflip(angle):
 		
 		#goes to the trick_UI. Player needs to do the trick for animation to be called
 		#if succesfull trick, then it does kickflip. the else is pass bc later will be failed trick
-		#the count is held in the Trick_UI, where effects are also done
-		if(await Trick_UI.trick_welldone()):
+		#the count is held in the trick_ui, where effects are also done
+		if(await trick_ui.trick_welldone()):
 			match [angle]:
 				[var x] when x < 45 and  x >= -45:
 					sprite.offset = Vector2(0,-10)
@@ -104,10 +104,10 @@ func kickflip(angle):
 		 
 			#if on rails or in air then sends info
 			#calls the kickflip trick func in style script. (style script handles effects & UI)
-			StyleHandler.UpdateMoves(in_air, on_rails)
+			style_handler.UpdateMoves(in_air, on_rails)
 		
 		else:#failed trick
-			pass
+			in_trick = false
 		
 		
 
@@ -134,8 +134,6 @@ func select_sprite(dir):
 	return 1
 
 func _ready() -> void:
-	StyleHandler = $Style_handler
-
 	get_node("AnimatedSprite2D").animation_finished.connect(no_kickflip)
 	$"../quarterpipes_right".player_entered_pipe_right.connect(qp_right)
 	$"../quarterpipes_left".player_entered_pipe_left.connect(qp_left)
@@ -160,15 +158,12 @@ func _process(_delta: float) -> void:
 
 	if onramp:
 		if onramp != 3:
-			print("1")
 			z_as_relative = false
 			z_index = 100
 		elif in_air:
-			print("2")
 			z_as_relative = false
 			z_index = 100
 	else: 
-		print("3")
 		z_as_relative = true
 		z_index = 0
 

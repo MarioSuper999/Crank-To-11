@@ -1,18 +1,18 @@
 extends AudioStreamPlayer
 
 var chillprogs = {
-	"1": preload("res://music/chillprog1.mp3"),
-	"2": preload("res://music/chillprog2.mp3"),
-	"3": preload("res://music/chillprog3.mp3"),
-	"4": preload("res://music/chillprog4.mp3"),
-	"5": preload("res://music/chillprog5.mp3"),
+	"1": preload("res://music/oldmusic/chillprog1.mp3"),
+	"2": preload("res://music/oldmusic/chillprog2.mp3"),
+	"3": preload("res://music/oldmusic/chillprog3.mp3"),
+	"4": preload("res://music/oldmusic/chillprog4.mp3"),
+	"5": preload("res://music/oldmusic/chillprog5.mp3"),
  	}
 var mediumprogs = {
-	"1": preload("res://music/mediumprog1.mp3"),
-	"2": preload("res://music/mediumprog2.mp3"),
-	"3": preload("res://music/mediumprog3.mp3"),
-	"4": preload("res://music/mediumprog4.mp3"),
-	"5": preload("res://music/mediumprog5.mp3"),
+	"1": preload("res://music/oldmusic/mediumprog1.mp3"),
+	"2": preload("res://music/oldmusic/mediumprog2.mp3"),
+	"3": preload("res://music/oldmusic/mediumprog3.mp3"),
+	"4": preload("res://music/oldmusic/mediumprog4.mp3"),
+	"5": preload("res://music/oldmusic/mediumprog5.mp3"),
  	}
 var progressions = {
 	"1": chillprogs,
