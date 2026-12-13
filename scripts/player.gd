@@ -101,7 +101,11 @@ func kickflip(angle):
 				[var x] when x < 135 and  x >= 45 :
 					sprite.offset = Vector2(0,-10)
 					sprite.play("kickflip_down")
-		 
+			$Effects.visible = true
+			$Effects.play("normal trick")
+			await $Effects.animation_finished
+			$Effects.stop()
+			$Effects.visible = false
 			#if on rails or in air then sends info
 			#calls the kickflip trick func in style script. (style script handles effects & UI)
 			style_handler.UpdateMoves(in_air, on_rails)

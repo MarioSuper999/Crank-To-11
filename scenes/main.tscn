@@ -189,6 +189,22 @@ region = Rect2(512, 1792, 256, 256)
 atlas = ExtResource("14_jbj1t")
 region = Rect2(768, 1792, 256, 256)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc10j"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(0, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscy8"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(256, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm3ni"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(512, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6deb"]
+atlas = ExtResource("14_jbj1t")
+region = Rect2(768, 1280, 256, 256)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_6aock"]
 animations = [{
 "frames": [],
@@ -211,6 +227,23 @@ animations = [{
 }],
 "loop": 0,
 "name": &"failed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc10j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jscy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm3ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6deb")
+}],
+"loop": 0,
+"name": &"normal trick",
 "speed": 5.0
 }]
 
@@ -260,7 +293,7 @@ scale = Vector2(0.5, 0.5)
 visible = false
 scale = Vector2(0.13, 0.13)
 sprite_frames = SubResource("SpriteFrames_6aock")
-animation = &"failed"
+animation = &"normal trick"
 
 [node name="Camera2D2" type="Camera2D" parent="Y-SORT" unique_id=401330063]
 
