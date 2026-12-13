@@ -148,8 +148,18 @@ func _process(_delta: float) -> void:
 	if last_in_air == true and last_in_air != in_air:
 		camera.screenshake(0.4)
 	last_in_air = in_air
+	if onramp:
+		z_as_relative = false
+		z_index = 100
+	else: 
+		z_as_relative = true
+		z_index = 0
 
 #===========QUARTERPIPES===============
+
+func set_on_top(enabled: bool) -> void:
+	z_as_relative = not enabled
+	z_index = 100 if enabled else 0
 
 func quarterpipe_left(delta):
 	if onramp == 0 and qp_left_signal:

@@ -9,16 +9,19 @@ size = Vector2(14, 6)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=337111099]
 texture = ExtResource("1_n25yo")
+offset = Vector2(0, -4)
 region_enabled = true
 region_rect = Rect2(32, 32, 16, 32)
 
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1622480931]
+position = Vector2(0, -4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=360328825]
 position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_haowo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1048180156]
+position = Vector2(0, -4)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=313270755]
-polygon = PackedVector2Array(-7, 16, 7, 16, 7, 5, 8, 5, 8, 4, -8, 4, -8, 5, -7, 5)
+polygon = PackedVector2Array(-7, 16, 7, 16, 7, 5, 7, 4, 5, 4, -5, 4, -7, 4, -7, 5)

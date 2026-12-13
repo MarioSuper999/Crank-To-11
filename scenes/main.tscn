@@ -177,320 +177,329 @@ autoplay = true
 bus = &"music"
 script = ExtResource("2_0wfyh")
 
-[node name="quarterpipes_right" type="Node2D" parent="." unique_id=1254002182]
+[node name="Y-SORT" type="Node2D" parent="." unique_id=2067958056]
+y_sort_enabled = true
+
+[node name="quarterpipes_right" type="Node2D" parent="Y-SORT" unique_id=1254002182]
+y_sort_enabled = true
 script = ExtResource("3_sugp2")
 
-[node name="quarterpipes_left" type="Node2D" parent="." unique_id=880522726]
+[node name="quarterpipes_left" type="Node2D" parent="Y-SORT" unique_id=880522726]
+y_sort_enabled = true
 script = ExtResource("4_tbgi4")
 
-[node name="quarterpipes_up" type="Node2D" parent="." unique_id=1933069857]
+[node name="quarterpipes_up" type="Node2D" parent="Y-SORT" unique_id=1933069857]
+y_sort_enabled = true
 script = ExtResource("5_tefeu")
 
-[node name="quarterpipes_down" type="Node2D" parent="." unique_id=488166980]
+[node name="quarterpipes_down" type="Node2D" parent="Y-SORT" unique_id=488166980]
+y_sort_enabled = true
 script = ExtResource("6_o6xl0")
 
-[node name="Player" parent="." unique_id=1213872136 instance=ExtResource("1_o5qli")]
+[node name="Player" parent="Y-SORT" unique_id=1213872136 instance=ExtResource("1_o5qli")]
+y_sort_enabled = true
 scale = Vector2(0.5, 0.5)
 
-[node name="Style_handler" type="Node2D" parent="Player" unique_id=1089613232]
+[node name="Style_handler" type="Node2D" parent="Y-SORT/Player" unique_id=1089613232]
 position = Vector2(-10, 4)
 script = ExtResource("7_bga4k")
 
-[node name="big_score" type="Sprite2D" parent="Player/Style_handler" unique_id=1579775906]
+[node name="big_score" type="Sprite2D" parent="Y-SORT/Player/Style_handler" unique_id=1579775906]
 position = Vector2(-164, 80)
 scale = Vector2(0.15, 0.15)
 script = ExtResource("9_vaex4")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
 
-[node name="little_score" type="Sprite2D" parent="Player/Style_handler" unique_id=700654634]
+[node name="little_score" type="Sprite2D" parent="Y-SORT/Player/Style_handler" unique_id=700654634]
+visible = false
 position = Vector2(-158, 48)
 scale = Vector2(0.07, 0.07)
 script = ExtResource("12_eb6dy")
 spritesheet = ExtResource("8_d3r32")
 spin_speed = 0.01
-visible = false
 
-[node name="Camera2D2" type="Camera2D" parent="." unique_id=401330063]
+[node name="Camera2D2" type="Camera2D" parent="Y-SORT" unique_id=401330063]
 
-[node name="HouseCollision" type="StaticBody2D" parent="." unique_id=1276153034]
+[node name="HouseCollision" type="StaticBody2D" parent="Y-SORT" unique_id=1276153034]
+y_sort_enabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HouseCollision" unique_id=438955321]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=438955321]
 position = Vector2(-96, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="HouseCollision" unique_id=2029243110]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2029243110]
 position = Vector2(-208, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="HouseCollision" unique_id=2010917673]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2010917673]
 position = Vector2(-208, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="HouseCollision" unique_id=255066342]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=255066342]
 position = Vector2(-96, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="HouseCollision" unique_id=1254774799]
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1254774799]
 position = Vector2(16, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="HouseCollision" unique_id=384783135]
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=384783135]
 position = Vector2(16, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="HouseCollision" unique_id=1404915082]
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1404915082]
 position = Vector2(-96, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="HouseCollision" unique_id=1000780552]
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1000780552]
 position = Vector2(352, -480)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="HouseCollision" unique_id=547371337]
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=547371337]
 position = Vector2(240, -480)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="HouseCollision" unique_id=571818414]
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=571818414]
 position = Vector2(128, -480)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="HouseCollision" unique_id=2030769006]
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2030769006]
 position = Vector2(352, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D12" type="CollisionShape2D" parent="HouseCollision" unique_id=1513143216]
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1513143216]
 position = Vector2(353, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D13" type="CollisionShape2D" parent="HouseCollision" unique_id=861255413]
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=861255413]
 position = Vector2(240, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D14" type="CollisionShape2D" parent="HouseCollision" unique_id=1184542619]
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1184542619]
 position = Vector2(128, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D15" type="CollisionShape2D" parent="HouseCollision" unique_id=1770767170]
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1770767170]
 position = Vector2(16, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D16" type="CollisionShape2D" parent="HouseCollision" unique_id=1125341162]
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1125341162]
 position = Vector2(352, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D17" type="CollisionShape2D" parent="HouseCollision" unique_id=433538051]
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=433538051]
 position = Vector2(240, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D18" type="CollisionShape2D" parent="HouseCollision" unique_id=1966263092]
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1966263092]
 position = Vector2(128, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D19" type="CollisionShape2D" parent="HouseCollision" unique_id=899917360]
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=899917360]
 position = Vector2(128, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D20" type="CollisionShape2D" parent="HouseCollision" unique_id=688594050]
+[node name="CollisionShape2D20" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=688594050]
 position = Vector2(16, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D21" type="CollisionShape2D" parent="HouseCollision" unique_id=1285893138]
+[node name="CollisionShape2D21" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1285893138]
 position = Vector2(-95, 79)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D22" type="CollisionShape2D" parent="HouseCollision" unique_id=412005069]
+[node name="CollisionShape2D22" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=412005069]
 position = Vector2(240, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D23" type="CollisionShape2D" parent="HouseCollision" unique_id=663281821]
+[node name="CollisionShape2D23" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=663281821]
 position = Vector2(240, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D25" type="CollisionShape2D" parent="HouseCollision" unique_id=2146158922]
+[node name="CollisionShape2D25" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2146158922]
 position = Vector2(240, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D24" type="CollisionShape2D" parent="HouseCollision" unique_id=1012548528]
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1012548528]
 position = Vector2(352, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D26" type="CollisionShape2D" parent="HouseCollision" unique_id=1567711532]
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1567711532]
 position = Vector2(16, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D27" type="CollisionShape2D" parent="HouseCollision" unique_id=1066101580]
+[node name="CollisionShape2D27" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1066101580]
 position = Vector2(-96, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D28" type="CollisionShape2D" parent="HouseCollision" unique_id=1749644864]
+[node name="CollisionShape2D28" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1749644864]
 position = Vector2(16, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D29" type="CollisionShape2D" parent="HouseCollision" unique_id=334079837]
+[node name="CollisionShape2D29" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=334079837]
 position = Vector2(128, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D30" type="CollisionShape2D" parent="HouseCollision" unique_id=1366697196]
+[node name="CollisionShape2D30" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1366697196]
 position = Vector2(240, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D31" type="CollisionShape2D" parent="HouseCollision" unique_id=1671469051]
+[node name="CollisionShape2D31" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1671469051]
 position = Vector2(352, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D32" type="CollisionShape2D" parent="HouseCollision" unique_id=1031875807]
+[node name="CollisionShape2D32" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1031875807]
 position = Vector2(352, 416)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D33" type="CollisionShape2D" parent="HouseCollision" unique_id=1334809951]
+[node name="CollisionShape2D33" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1334809951]
 position = Vector2(128, 528)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D34" type="CollisionShape2D" parent="HouseCollision" unique_id=1513257454]
+[node name="CollisionShape2D34" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1513257454]
 position = Vector2(16, 416)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D35" type="CollisionShape2D" parent="HouseCollision" unique_id=2110388317]
+[node name="CollisionShape2D35" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2110388317]
 position = Vector2(-96, 415)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D36" type="CollisionShape2D" parent="HouseCollision" unique_id=856890507]
+[node name="CollisionShape2D36" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=856890507]
 position = Vector2(-208, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D37" type="CollisionShape2D" parent="HouseCollision" unique_id=663719377]
+[node name="CollisionShape2D37" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=663719377]
 position = Vector2(-320, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D38" type="CollisionShape2D" parent="HouseCollision" unique_id=961143280]
+[node name="CollisionShape2D38" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=961143280]
 position = Vector2(-320, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D40" type="CollisionShape2D" parent="HouseCollision" unique_id=1222033057]
+[node name="CollisionShape2D40" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1222033057]
 position = Vector2(-432, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D41" type="CollisionShape2D" parent="HouseCollision" unique_id=1990635639]
+[node name="CollisionShape2D41" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1990635639]
 position = Vector2(-432, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D42" type="CollisionShape2D" parent="HouseCollision" unique_id=1703588160]
+[node name="CollisionShape2D42" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1703588160]
 position = Vector2(-432, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D43" type="CollisionShape2D" parent="HouseCollision" unique_id=964682566]
+[node name="CollisionShape2D43" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=964682566]
 position = Vector2(-432, 528)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D44" type="CollisionShape2D" parent="HouseCollision" unique_id=657586748]
+[node name="CollisionShape2D44" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=657586748]
 position = Vector2(-544, 528)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D45" type="CollisionShape2D" parent="HouseCollision" unique_id=1575010086]
+[node name="CollisionShape2D45" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1575010086]
 position = Vector2(-656, 528)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D46" type="CollisionShape2D" parent="HouseCollision" unique_id=76149830]
+[node name="CollisionShape2D46" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=76149830]
 position = Vector2(-656, 416)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D47" type="CollisionShape2D" parent="HouseCollision" unique_id=2108829987]
+[node name="CollisionShape2D47" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2108829987]
 position = Vector2(-544, 416)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D48" type="CollisionShape2D" parent="HouseCollision" unique_id=1203767739]
+[node name="CollisionShape2D48" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1203767739]
 position = Vector2(-656, 304)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D49" type="CollisionShape2D" parent="HouseCollision" unique_id=973246569]
+[node name="CollisionShape2D49" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=973246569]
 position = Vector2(-768, 416)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D50" type="CollisionShape2D" parent="HouseCollision" unique_id=720876266]
+[node name="CollisionShape2D50" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=720876266]
 position = Vector2(-768, 528)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D51" type="CollisionShape2D" parent="HouseCollision" unique_id=1712005977]
+[node name="CollisionShape2D51" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1712005977]
 position = Vector2(-768, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D53" type="CollisionShape2D" parent="HouseCollision" unique_id=768295822]
+[node name="CollisionShape2D53" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=768295822]
 position = Vector2(-544, 192)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D54" type="CollisionShape2D" parent="HouseCollision" unique_id=1952756910]
+[node name="CollisionShape2D54" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1952756910]
 position = Vector2(-320, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D55" type="CollisionShape2D" parent="HouseCollision" unique_id=1796945310]
+[node name="CollisionShape2D55" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1796945310]
 position = Vector2(-432, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D56" type="CollisionShape2D" parent="HouseCollision" unique_id=81995140]
+[node name="CollisionShape2D56" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=81995140]
 position = Vector2(-544, -32)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D57" type="CollisionShape2D" parent="HouseCollision" unique_id=115129562]
+[node name="CollisionShape2D57" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=115129562]
 position = Vector2(-432, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D58" type="CollisionShape2D" parent="HouseCollision" unique_id=992204157]
+[node name="CollisionShape2D58" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=992204157]
 position = Vector2(-656, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D59" type="CollisionShape2D" parent="HouseCollision" unique_id=709940665]
+[node name="CollisionShape2D59" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=709940665]
 position = Vector2(-768, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D60" type="CollisionShape2D" parent="HouseCollision" unique_id=121685088]
+[node name="CollisionShape2D60" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=121685088]
 position = Vector2(-656, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D61" type="CollisionShape2D" parent="HouseCollision" unique_id=1677615089]
+[node name="CollisionShape2D61" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1677615089]
 position = Vector2(-656, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D62" type="CollisionShape2D" parent="HouseCollision" unique_id=1520813584]
+[node name="CollisionShape2D62" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1520813584]
 position = Vector2(-768, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D63" type="CollisionShape2D" parent="HouseCollision" unique_id=1000692085]
+[node name="CollisionShape2D63" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1000692085]
 position = Vector2(-544, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D64" type="CollisionShape2D" parent="HouseCollision" unique_id=1244465038]
+[node name="CollisionShape2D64" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1244465038]
 position = Vector2(-544, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D65" type="CollisionShape2D" parent="HouseCollision" unique_id=1555440563]
+[node name="CollisionShape2D65" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1555440563]
 position = Vector2(-432, -257)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D66" type="CollisionShape2D" parent="HouseCollision" unique_id=1208796090]
+[node name="CollisionShape2D66" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1208796090]
 position = Vector2(-320, -144)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D67" type="CollisionShape2D" parent="HouseCollision" unique_id=1910942969]
+[node name="CollisionShape2D67" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1910942969]
 position = Vector2(-320, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D68" type="CollisionShape2D" parent="HouseCollision" unique_id=215449512]
+[node name="CollisionShape2D68" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=215449512]
 position = Vector2(-208, -256)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D69" type="CollisionShape2D" parent="HouseCollision" unique_id=1006803687]
+[node name="CollisionShape2D69" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=1006803687]
 position = Vector2(-320, -368)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D70" type="CollisionShape2D" parent="HouseCollision" unique_id=564036890]
+[node name="CollisionShape2D70" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=564036890]
 position = Vector2(-432, -480)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D52" type="CollisionShape2D" parent="HouseCollision" unique_id=628558927]
+[node name="CollisionShape2D52" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=628558927]
 position = Vector2(-768, 80)
 shape = SubResource("RectangleShape2D_pct73")
 
-[node name="CollisionShape2D39" type="CollisionShape2D" parent="HouseCollision" unique_id=2026198870]
+[node name="CollisionShape2D39" type="CollisionShape2D" parent="Y-SORT/HouseCollision" unique_id=2026198870]
 position = Vector2(-208, 80)
 shape = SubResource("RectangleShape2D_pct73")
