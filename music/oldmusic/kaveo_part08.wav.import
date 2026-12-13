@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b6xnqj4m1grrj"
-path="res://.godot/imported/kaveo_part08.wav-4aa2b08bdb12eea51c51695b92bef771.sample"
+path="res://.godot/imported/kaveo_part08.wav-594c9c79a549e70fee2ce0e41750b64f.sample"
 
 [deps]
 
-source_file="res://scripts/kaveo_part08.wav"
-dest_files=["res://.godot/imported/kaveo_part08.wav-4aa2b08bdb12eea51c51695b92bef771.sample"]
+source_file="res://music/oldmusic/kaveo_part08.wav"
+dest_files=["res://.godot/imported/kaveo_part08.wav-594c9c79a549e70fee2ce0e41750b64f.sample"]
 
 [params]
 
