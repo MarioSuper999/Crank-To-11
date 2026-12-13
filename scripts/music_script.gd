@@ -1,23 +1,26 @@
 extends AudioStreamPlayer
 
-var chillprogs = {
-	"1": preload("res://music/oldmusic/chillprog1.mp3"),
-	"2": preload("res://music/oldmusic/chillprog2.mp3"),
-	"3": preload("res://music/oldmusic/chillprog3.mp3"),
-	"4": preload("res://music/oldmusic/chillprog4.mp3"),
-	"5": preload("res://music/oldmusic/chillprog5.mp3"),
+var drums = {
+	"1": preload("res://music/kaveo_split/easy_drums.wav"),
+	"2": preload("res://music/kaveo_split/medium_drums.wav"),
+	"3": preload("res://music/kaveo_split/hard_drums.wav"),
+	"4": preload("res://music/kaveo_split/mega_drums.wav"),
  	}
-var mediumprogs = {
-	"1": preload("res://music/oldmusic/mediumprog1.mp3"),
-	"2": preload("res://music/oldmusic/mediumprog2.mp3"),
-	"3": preload("res://music/oldmusic/mediumprog3.mp3"),
-	"4": preload("res://music/oldmusic/mediumprog4.mp3"),
-	"5": preload("res://music/oldmusic/mediumprog5.mp3"),
+var basses = {
+	"1": preload("res://music/kaveo_split/easy_bass.wav"),
+	"2": preload("res://music/kaveo_split/hard_bass.wav"),
  	}
+var guitars = {
+	"1": preload("res://music/kaveo_split/easy_guitar.wav"),
+	"2": preload("res://music/kaveo_split/hard_guitar.wav"),
+ 	}
+
 var progressions = {
-	"1": chillprogs,
-	"2": mediumprogs
+	"1": drums,
+	"2": basses,
+	"3": guitars
 }
+
 var intensity := 2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
