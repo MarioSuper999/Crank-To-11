@@ -187,6 +187,7 @@ tile_map_data = PackedByteArray("AAArAF8AAAAFAAQAAADM/93/AAAFAAIAAGDM/97/AAAEAAI
 tile_set = SubResource("TileSet_hovpo")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458971215]
+volume_db = 24.0
 autoplay = true
 bus = &"music"
 script = ExtResource("2_0wfyh")
